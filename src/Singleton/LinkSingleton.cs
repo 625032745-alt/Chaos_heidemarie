@@ -1,6 +1,4 @@
-﻿using System.Linq;
-using System.Threading.Tasks;
-using ChaosHeidemarie.Keywords;
+﻿using ChaosHeidemarie.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -19,8 +17,8 @@ public class LinkSingleton : HookedSingletonModel
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (!card.Keywords.Contains(LinkKeywords.Link))
-            return;
+        if (!card.Keywords.Contains(LinkKeywords.Link)) return;
+        if (cardPlay.IsAutoPlay) return;
         var player = card.Owner;
         var combatState = player.PlayerCombatState;
         if (combatState == null)

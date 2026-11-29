@@ -21,7 +21,6 @@ public class HiddenEdgeCard : ModCardTemplate
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
 
     public HiddenEdgeCard() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
