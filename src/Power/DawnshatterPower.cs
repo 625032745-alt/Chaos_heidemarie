@@ -32,6 +32,7 @@ public class DawnshatterPower : ModPowerTemplate
         {
             CardCmd.Upgrade(card);
             card.SetToFreeThisTurn();
+            CardCmd.ApplyKeyword(card, CardKeyword.Ethereal);
         }
         await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, Owner.Player);
     }

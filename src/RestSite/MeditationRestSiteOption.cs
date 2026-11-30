@@ -26,7 +26,7 @@ public class MeditationRestSiteOption : ModRestSiteOptionTemplate
     public override RestSiteOptionAssetProfile AssetProfile =>
         new("res://ArtWorks/images/ui/rest_site/meditation_rest_site_option.png");
 
-    private const int MeditationGoldCost = 80;
+    private const int MeditationGoldCost = 50;
 
     public override bool IsEnabled => Owner.Gold >= MeditationGoldCost &&
                                       PileType.Deck.GetPile(Owner).Cards

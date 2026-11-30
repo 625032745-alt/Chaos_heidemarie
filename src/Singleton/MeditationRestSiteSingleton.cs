@@ -9,6 +9,8 @@ namespace ChaosHeidemarie.Singleton;
 [RegisterSingleton]
 public class MeditationRestSiteSingleton : HookedSingletonModel
 {
+    private const string MEDITATION_ID = "MEDITATION";
+
     public MeditationRestSiteSingleton() : base(HookType.Run)
     {
     }
@@ -16,6 +18,13 @@ public class MeditationRestSiteSingleton : HookedSingletonModel
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
         options.Add(new MeditationRestSiteOption(player));
+        return true;
+    }
+
+    public override bool ShouldDisableRemainingRestSiteOptions(Player player)
+    {
+        var choices = player.RunState.CurrentMapPointHistoryEntry?.GetEntry(player.NetId).RestSiteChoices;
+        if (choices is { Count: > 0 } && choices[^1] == MEDITATION_ID) return false;
         return true;
     }
 }

@@ -20,9 +20,6 @@ public class ChainlightTrailPower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/ChainlightTrailPower_Big.png"
     );
 
-    // 记录上一次触发的回合
-    private int _lastTriggerTurn = -1;
-
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
@@ -32,15 +29,6 @@ public class ChainlightTrailPower : ModPowerTemplate
         // 必须是连接牌
         if (!card.Keywords.Contains(LinkKeywords.Link))
             return;
-        var combatState = Owner.Player.PlayerCombatState;
-        if (combatState == null)
-            return;
-        var currentTurn = combatState.TurnNumber;
-        // 本回合已经触发
-        if (_lastTriggerTurn == currentTurn)
-            return;
-        // 先记录触发回合，避免重复触发
-        _lastTriggerTurn = currentTurn;
         Flash();
         await CardPileCmd.Draw(choiceContext, Owner.Player);
     }

@@ -15,6 +15,7 @@ public class ChainRepriseCard : ModCardTemplate
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8m, ValueProp.Move)];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
 
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
@@ -40,6 +41,7 @@ public class ChainRepriseCard : ModCardTemplate
         {
             resultLocationForCardPlay.pileType = PileType.Draw;
             resultLocationForCardPlay.position = CardPilePosition.Top;
+            SetToFreeThisTurn();
         }
         return resultLocationForCardPlay;
     }

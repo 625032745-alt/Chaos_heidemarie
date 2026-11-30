@@ -44,12 +44,8 @@ public class ScarletReprisalCard : ModCardTemplate
         var actualDamage = attack.Results.SelectMany(r => r).Sum(r => r.UnblockedDamage);
         if (actualDamage <= 0m)
             return;
-        
-        var block = Math.Floor(actualDamage / 2m);
-        if (block <= 0m)
-            return;
 
-        await CreatureCmd.GainBlock(Owner.Creature, block, ValueProp.Unpowered, cardPlay);
+        await CreatureCmd.GainBlock(Owner.Creature, actualDamage, ValueProp.Unpowered, cardPlay);
     }
 
     protected override void OnUpgrade()

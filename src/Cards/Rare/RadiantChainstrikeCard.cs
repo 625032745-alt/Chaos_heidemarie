@@ -20,7 +20,6 @@ public class RadiantChainstrikeCard : ModCardTemplate
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -30,12 +29,10 @@ public class RadiantChainstrikeCard : ModCardTemplate
     
     private int LinkPlayedThisTurnCount => CombatManager.Instance.History
         .CardPlaysFinished
-        .Count(e => e.HappenedThisTurn(CombatState) && e.Actor == Owner.Creature &&
+        .Count(e => e.Actor == Owner.Creature &&
                     e.CardPlay.Card.Keywords.Contains(LinkKeywords.Link));
-    
-    private decimal BonusDamage => Math.Min(LinkPlayedThisTurnCount * DynamicVars["RadiantChainstrike"].BaseValue, 16m);
 
-    public RadiantChainstrikeCard() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+    public RadiantChainstrikeCard() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
     }
 
@@ -60,7 +57,7 @@ public class RadiantChainstrikeCard : ModCardTemplate
         if (!props.IsPoweredAttack())
             return 0m;
 
-        return BonusDamage;
+        return LinkPlayedThisTurnCount * DynamicVars["RadiantChainstrike"].BaseValue;
     }
 
     protected override void OnUpgrade()

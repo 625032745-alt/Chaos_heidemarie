@@ -21,8 +21,7 @@ public class DawnlightJudgmentCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(9, ValueProp.Move),
-        new("JudgmentLoss", 5)
+        new DamageVar(8, ValueProp.Move)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
@@ -39,7 +38,7 @@ public class DawnlightJudgmentCard : ModCardTemplate
             .WithHitFx("vfx/vfx_starry_impact")
             .SpawningHitVfxOnEachCreature()
             .Execute(choiceContext);
-        var loss = DynamicVars["JudgmentLoss"].BaseValue;
+        var loss = DynamicVars.Damage.BaseValue;
         var used = 0m;
         var memory = Owner.Creature.GetPower<InherentMemoryPower>();
         if (memory != null)
@@ -54,7 +53,7 @@ public class DawnlightJudgmentCard : ModCardTemplate
 
         foreach (Creature enemy in CombatState.HittableEnemies)
         {
-            await PowerCmd.Apply<DawnlightJudgmentPower>(choiceContext, enemy, used, Owner.Creature, this);
+            await PowerCmd.Apply<DawnlightJudgmentPower>(choiceContext, enemy, used * 2, Owner.Creature, this);
             VfxCmd.PlayOnCreature(enemy, "vfx/vfx_attack_slash");
         }
     }
@@ -62,6 +61,5 @@ public class DawnlightJudgmentCard : ModCardTemplate
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
-        DynamicVars["JudgmentLoss"].UpgradeValueBy(1);
     }
 }

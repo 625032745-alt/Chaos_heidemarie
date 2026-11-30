@@ -22,9 +22,6 @@ public class RadiantResonancePower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/RadiantResonancePower_Big.png"
     );
 
-    // 记录本回合是否已触发
-    private int _lastTriggerTurn = -1;
-
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
@@ -51,40 +48,7 @@ public class RadiantResonancePower : ModPowerTemplate
         if (!ReferenceEquals(cardPlay.Card, cardSource))
             return 0m;
 
-        var combatState = Owner.Player?.PlayerCombatState;
-        if (combatState == null)
-            return 0m;
-
-        // 本回合已经触发过
-        if (combatState.TurnNumber == _lastTriggerTurn)
-            return 0m;
-
         // 增加伤害，不在这里修改触发状态
         return Amount;
-    }
-
-    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        var card = cardPlay.Card;
-
-        if (Owner.Player == null || card.Owner != Owner.Player)
-            return Task.CompletedTask;
-
-        // 只记录连接攻击牌
-        if (card.Type != CardType.Attack || !card.Keywords.Contains(LinkKeywords.Link))
-            return Task.CompletedTask;
-
-        var combatState = Owner.Player.PlayerCombatState;
-        if (combatState == null)
-            return Task.CompletedTask;
-
-        if (_lastTriggerTurn == combatState.TurnNumber)
-            return Task.CompletedTask;
-
-        // 当前连接攻击牌已经结算
-        _lastTriggerTurn = combatState.TurnNumber;
-
-        Flash();
-        return Task.CompletedTask;
     }
 }

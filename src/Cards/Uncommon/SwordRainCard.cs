@@ -1,4 +1,6 @@
-﻿using ChaosHeidemarie.Cards.Base;
+﻿using ChaosHeidemarie.Cards.Ancient;
+using ChaosHeidemarie.Cards.Base;
+using ChaosHeidemarie.Cards.Token;
 using ChaosHeidemarie.Cards.Upgrade.SwordRain;
 using ChaosHeidemarie.Content;
 using ChaosHeidemarie.Keywords;
@@ -7,6 +9,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -22,6 +25,7 @@ public class SwordRainCard : ModCardTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new("SwordRain", 1)];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     public override CardVisualStyle CustomVisualStyle => CardVisualStyle.Ancient;
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => [HoverTipFactory.FromCard<EffulgentBladeCard>()];
 
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
