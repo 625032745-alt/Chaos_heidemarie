@@ -80,6 +80,6 @@
   "CHAOS_HEIDEMARIE_POWER_SWORD_GOD_FORM_POWER.description": "每回合第一次失去[gold]极光连锁[/gold]层数时，返还本次失去的全部层数，并获得2点能量\n每回合第一次失去[gold]赤光剑[/gold]层数时，返还本次失去的全部层数，并获得 {Amount} 点格挡",
   "CHAOS_HEIDEMARIE_POWER_SWORD_GOD_FORM_POWER.smartDescription": "每回合第一次失去[gold]极光连锁[/gold]层数时，返还本次失去的全部层数，并获得2点能量\n每回合第一次失去[gold]赤光剑[/gold]层数时，返还本次失去的全部层数，并获得 {Amount} 点格挡",
   "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.title": "余烬回收",
-  "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.description": "下个回合获得本回合已失去的[gold]赤光剑[/gold]层数，共计{Amount}层",
-  "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.smartDescription": "下个回合获得本回合已失去的[gold]赤光剑[/gold]层数，共计{Amount}层"
+  "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.description": "下个回合获得本回合已失去的[gold]赤光剑[/gold]层数",
+  "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.smartDescription": "下个回合获得本回合已失去的[gold]赤光剑[/gold]层数，共计{DisplayAmount}层"
 }
