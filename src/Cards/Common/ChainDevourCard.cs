@@ -17,7 +17,6 @@ public class ChainDevourCard : ModCardTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
 
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
