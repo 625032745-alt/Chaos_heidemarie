@@ -1,5 +1,4 @@
 ﻿using ChaosHeidemarie.Content;
-using ChaosHeidemarie.Keywords;
 using ChaosHeidemarie.Power;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -19,7 +18,6 @@ public class BladesReadyCard : ModCardTemplate
 
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [RestKeyword.REST];
 
     public BladesReadyCard() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {

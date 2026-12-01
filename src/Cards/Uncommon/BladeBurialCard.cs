@@ -1,5 +1,6 @@
 ﻿using ChaosHeidemarie.Cards.Base;
 using ChaosHeidemarie.Content;
+using ChaosHeidemarie.Keywords;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,9 +18,7 @@ public class BladeBurialCard : ModCardTemplate
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Unpowered)];
-
-    public BladeBurialCard() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public BladeBurialCard() : base(3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
 
@@ -29,17 +28,13 @@ public class BladeBurialCard : ModCardTemplate
             CardSelectorPrefs.DiscardSelectionPrompt, 3);
         foreach (var card in selected)
         {
-            await CardCmd.Discard(choiceContext, card);
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this, cardPlay)
-                .TargetingRandomOpponents(CombatState)
-                .WithHitFx("vfx/vfx_attack_slash")
-                .Execute(choiceContext);
+            card.AddKeyword(RestKeyword.REST);
         }
+        await CardCmd.Discard(choiceContext, selected);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
+        EnergyCost.UpgradeBy(-1);
     }
 }
