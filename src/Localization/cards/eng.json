@@ -124,7 +124,7 @@
   "CHAOS_HEIDEMARIE_CARD_CRIMSON_REVERSAL_CARD.title": "Crimson Reversal",
   "CHAOS_HEIDEMARIE_CARD_CRIMSON_REVERSAL_CARD.description": "Deal {Damage:diff()} damage.\nWhen played directly, gain 1 stack of [gold]Scarlet Sword[/gold].\nWhen discarded, if you have [gold]Scarlet Sword[/gold], trigger 1 additional [gold]Scarlet Sword[/gold] attack.",
   "CHAOS_HEIDEMARIE_CARD_BLADE_BURIAL_CARD.title": "Blade Burial",
-  "CHAOS_HEIDEMARIE_CARD_BLADE_BURIAL_CARD.description": "Choose up to 3 cards in your hand to discard.\nFor each card discarded this way, deal {Damage:diff()} damage to a random enemy.",
+  "CHAOS_HEIDEMARIE_CARD_BLADE_BURIAL_CARD.description": "Choose up to 3 cards in your hand. Give them [gold]Rest[/gold], then discard them.",
   "CHAOS_HEIDEMARIE_CARD_SCARLET_DAYBREAK_CARD.title": "Scarlet Daybreak",
   "CHAOS_HEIDEMARIE_CARD_SCARLET_DAYBREAK_CARD.description": "Deal {Damage:diff()} damage.\nAttack {Repeat:diff()} additional times based on your stacks of [gold]Scarlet Sword[/gold].",
   "CHAOS_HEIDEMARIE_CARD_GATHERING_LIGHT_CARD.title": "Gathering Light",
