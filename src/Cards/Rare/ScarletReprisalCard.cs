@@ -27,6 +27,8 @@ public class ScarletReprisalCard : ModCardTemplate
         .Any(e => e.HappenedThisTurn(CombatState) && e.Actor == Owner.Creature && e.Amount < 0m &&
                   e.Power is ScarletSwordPower);
 
+    protected override bool ShouldGlowGoldInternal => LostPowerThisTurn;
+
     public ScarletReprisalCard() : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
     }

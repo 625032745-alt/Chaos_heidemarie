@@ -25,6 +25,8 @@ public class ScarletWindCard : ModCardTemplate
     private bool WasDiscardAppliedThisTurn => CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>()
         .Any(e => e.HappenedThisTurn(CombatState) && e.Actor == Owner.Creature);
 
+    protected override bool ShouldGlowGoldInternal => WasDiscardAppliedThisTurn;
+
     public ScarletWindCard() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
     }
