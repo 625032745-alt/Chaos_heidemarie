@@ -1,12 +1,9 @@
 ﻿using ChaosHeidemarie.Content;
-using ChaosHeidemarie.Keywords;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -19,45 +16,25 @@ public class RadiantChainstrikeCard : ModCardTemplate
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
+    protected override bool HasEnergyCostX => true;
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new DamageVar(9m, ValueProp.Move),
-        new("RadiantChainstrike", 4m)
-    ];
-    
-    private int LinkPlayedThisTurnCount => CombatManager.Instance.History
-        .CardPlaysFinished
-        .Count(e => e.Actor == Owner.Creature &&
-                    e.CardPlay.Card.Keywords.Contains(LinkKeywords.Link));
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9m, ValueProp.Move)];
 
-    public RadiantChainstrikeCard() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+    public RadiantChainstrikeCard() : base(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        var num = ResolveEnergyXValue() + 1;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
+            .WithHitCount(num)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-    }
-
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource, CardPlay? cardPlay)
-    {
-        if (cardSource != this)
-            return 0m;
-
-        if (dealer != Owner.Creature)
-            return 0m;
-
-        if (!props.IsPoweredAttack())
-            return 0m;
-
-        return LinkPlayedThisTurnCount * DynamicVars["RadiantChainstrike"].BaseValue;
+        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, num, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
