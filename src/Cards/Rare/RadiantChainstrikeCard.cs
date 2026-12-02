@@ -35,6 +35,7 @@ public class RadiantChainstrikeCard : ModCardTemplate
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, num, Owner.Creature, this);
+        await PowerCmd.Apply<SlipperyPower>(choiceContext, Owner.Creature, num, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

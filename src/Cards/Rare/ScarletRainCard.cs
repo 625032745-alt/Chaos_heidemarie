@@ -16,7 +16,7 @@ public class ScarletRainCard : ModCardTemplate
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(2, ValueProp.Move),
+        new DamageVar(4, ValueProp.Move),
         ModCardVars.Computed("Repeat", static ctx =>
         {
             var baseValue = ctx.BaseValue;
@@ -47,6 +47,6 @@ public class ScarletRainCard : ModCardTemplate
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }
