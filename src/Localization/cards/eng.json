@@ -192,7 +192,7 @@
   "CHAOS_HEIDEMARIE_CARD_SCARLET_SALVAGE_CARD.title": "Scarlet Salvage",
   "CHAOS_HEIDEMARIE_CARD_SCARLET_SALVAGE_CARD.description": "The first time you discard a non-[gold]Link[/gold] card each turn, draw {ScarletSalvage:diff()} cards.",
   "CHAOS_HEIDEMARIE_CARD_RADIANT_CHAINSTRIKE_CARD.title": "Radiant Chainstrike",
-  "CHAOS_HEIDEMARIE_CARD_RADIANT_CHAINSTRIKE_CARD.description": "Deal {Damage:diff()} damage X+1 times.\nEach hit makes your next attack deal X+1 additional damage and grants you X+1 [gold]Slippery[/gold].",
+  "CHAOS_HEIDEMARIE_CARD_RADIANT_CHAINSTRIKE_CARD.description": "Deal {Damage:diff()} damage X+1 times.\nEach hit makes your next attack deal X+1 additional damage.\nGrants you X+1 [gold]Slippery[/gold].",
   "CHAOS_HEIDEMARIE_CARD_DAWNBREAK_SEVERANCE_CARD.title": "Dawnbreak Severance",
   "CHAOS_HEIDEMARIE_CARD_DAWNBREAK_SEVERANCE_CARD.description": "Deal {Damage:diff()} damage.\nChoose a card from your hand, draw pile, or discard pile to [gold]Exhaust[/gold]. For each card you [gold]Exhaust[/gold] this way, lose 1 stack of [gold]Aurora Chain[/gold].",
   "CHAOS_HEIDEMARIE_CARD_DAWN_SANCTUARY_CARD.title": "Dawn Sanctuary",

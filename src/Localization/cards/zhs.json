@@ -192,7 +192,7 @@
   "CHAOS_HEIDEMARIE_CARD_SCARLET_SALVAGE_CARD.title": "绯光拾遗",
   "CHAOS_HEIDEMARIE_CARD_SCARLET_SALVAGE_CARD.description": "每回合第一次丢弃非[gold]连接[/gold]牌时，抽 {ScarletSalvage:diff()} 张牌",
   "CHAOS_HEIDEMARIE_CARD_RADIANT_CHAINSTRIKE_CARD.title": "辉链穿击",
-  "CHAOS_HEIDEMARIE_CARD_RADIANT_CHAINSTRIKE_CARD.description": "造成 {Damage:diff()} 点伤害X+1次\n每打击一次，下一次攻击就额外造成X+1点伤害并给予自身X+1层[gold]滑溜[/gold]",
+  "CHAOS_HEIDEMARIE_CARD_RADIANT_CHAINSTRIKE_CARD.description": "造成 {Damage:diff()} 点伤害X+1次\n每打击一次，下一次攻击就额外造成X+1点伤害\n给予自身X+1层[gold]滑溜[/gold]",
   "CHAOS_HEIDEMARIE_CARD_DAWNBREAK_SEVERANCE_CARD.title": "曦光断界",
   "CHAOS_HEIDEMARIE_CARD_DAWNBREAK_SEVERANCE_CARD.description": "造成 {Damage:diff()} 点伤害\n从手牌、抽牌堆、弃牌堆选择一张牌进行[gold]消耗[/gold]每[gold]消耗[/gold]一张牌就失去 1 层[gold]极光连锁[/gold]",
   "CHAOS_HEIDEMARIE_CARD_DAWN_SANCTUARY_CARD.title": "晨曦庇护",
