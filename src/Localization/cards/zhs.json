@@ -78,7 +78,7 @@
   "CHAOS_HEIDEMARIE_CARD_CHAIN_AWAKENING_CARD.title": "链醒",
   "CHAOS_HEIDEMARIE_CARD_CHAIN_AWAKENING_CARD.description": "若你拥有至少 {ChainAwakening:diff()} 层[gold]极光连锁[/gold]，获得{Energy:energyIcons()}点能量",
   "CHAOS_HEIDEMARIE_CARD_RADIANCE_CARD.title": "辉耀",
-  "CHAOS_HEIDEMARIE_CARD_RADIANCE_CARD.description": "造成你当前[gold]格挡值[/gold]的伤害（至少为1点伤害）\n给予 2 层[gold]易伤[/gold]\n给与 2 层[gold]摧残[/gold]\n（当前{Damage:diff()}点伤害）",
+  "CHAOS_HEIDEMARIE_CARD_RADIANCE_CARD.description": "造成你当前[gold]格挡值[/gold]的2倍伤害（至少为1点伤害）\n给予 2 层[gold]易伤[/gold]\n给与 2 层[gold]摧残[/gold]\n（当前{Damage:diff()}点伤害）",
   "CHAOS_HEIDEMARIE_CARD_DAWNSHATTER_CARD.title": "曦裂",
   "CHAOS_HEIDEMARIE_CARD_DAWNSHATTER_CARD.description": "每回合将 1 张本职业随机稀有攻击牌加入你的手牌中获得[gold]升级[/gold]和[gold]虚无[/gold]，本回合免费打出",
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.title": "曦华",
