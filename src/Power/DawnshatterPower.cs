@@ -1,9 +1,9 @@
-﻿using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Commands;
+﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Factories;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -20,9 +20,9 @@ public class DawnshatterPower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/DawnshatterPower_Big.png"
     );
 
-    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
+        if (player != Owner.Player) return;
         var pool = Owner.Player.Character.CardPool
             .GetUnlockedCards(Owner.Player.UnlockState, CombatState.RunState.CardMultiplayerConstraint)
             .Where(c => c.Type == CardType.Attack && c.Rarity == CardRarity.Rare);

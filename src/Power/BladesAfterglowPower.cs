@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
@@ -26,12 +27,12 @@ public class BladesAfterglowPower : ModPowerTemplate
     private static readonly LocString SelectPrompt =
         new("card_selection", "CHAOS_HEIDEMARIE_SELECT_CARD_TO_REPLAY");
 
-    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
+        if (player != Owner.Player) return;
         var power = Owner.GetPower<InherentMemoryPower>();
         if (power == null) return;
-        var cardToTransfigure = await CardSelectCmd.FromHand(new ThrowingPlayerChoiceContext(), Owner.Player,
+        var cardToTransfigure = await CardSelectCmd.FromHand(choiceContext, Owner.Player,
             new CardSelectorPrefs(SelectPrompt, 1), null, this);
         foreach (var item in cardToTransfigure)
         {
