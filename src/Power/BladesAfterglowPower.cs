@@ -31,7 +31,8 @@ public class BladesAfterglowPower : ModPowerTemplate
     {
         if (player != Owner.Player) return;
         var power = Owner.GetPower<InherentMemoryPower>();
-        if (power == null) return;
+        var scarletSwordPower = Owner.GetPower<ScarletSwordPower>();
+        if (power == null || scarletSwordPower == null) return;
         var cardToTransfigure = await CardSelectCmd.FromHand(choiceContext, Owner.Player,
             new CardSelectorPrefs(SelectPrompt, 1), null, this);
         foreach (var item in cardToTransfigure)
@@ -43,6 +44,7 @@ public class BladesAfterglowPower : ModPowerTemplate
 
             item.BaseReplayCount++;
             await power.ConsumeAsync(new ThrowingPlayerChoiceContext(), 1m, Owner, null);
+            await scarletSwordPower.ConsumeAsync(new ThrowingPlayerChoiceContext(), 1m, Owner, null);
         }
     }
 }
