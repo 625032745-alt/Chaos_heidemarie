@@ -17,8 +17,8 @@ public class SwordGodFormPower : ModPowerTemplate
     public override PowerStackType StackType => PowerStackType.Counter;
 
     public override PowerAssetProfile AssetProfile =>
-        new(IconPath: "res://ArtWorks/images/power/EternalCrimsonDawnPower_Small.png",
-            BigIconPath: "res://ArtWorks/images/power/EternalCrimsonDawnPower_Big.png"
+        new(IconPath: "res://ArtWorks/images/power/SwordGodFormPower_Small.png",
+            BigIconPath: "res://ArtWorks/images/power/SwordGodFormPower_Big.png"
         );
 
     // 两种资源分别记录上次触发回合
