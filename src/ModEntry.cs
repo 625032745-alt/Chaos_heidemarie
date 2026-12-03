@@ -48,7 +48,10 @@ public static class ModEntry
             return;
 
         foreach (var table in new[]
-                     { "characters", "cards", "relics", "card_keywords", "card_selection", "powers", "rest_site_ui" })
+                 {
+                     "characters", "cards", "relics", "card_keywords", "card_selection", "powers", "rest_site_ui",
+                     "enchantments"
+                 })
         {
             MergeLocalizationTable(locManager, table, "eng");
             if (!string.Equals(locManager.Language, "eng", StringComparison.OrdinalIgnoreCase))
