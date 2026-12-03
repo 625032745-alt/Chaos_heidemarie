@@ -4,6 +4,7 @@ using ChaosHeidemarie.Cards.Upgrade.SwordRain;
 using ChaosHeidemarie.Cards.Upgrade.ThreadLight;
 using ChaosHeidemarie.Cards.Upgrade.HeroAll;
 using ChaosHeidemarie.Cards.Upgrade.EffulgentExpansion;
+using ChaosHeidemarie.Enchantment;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -11,6 +12,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Enchantments.Mocks;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace ChaosHeidemarie.RestSite;
@@ -65,7 +67,7 @@ public class MeditationRestSiteOption : ModRestSiteOptionTemplate
         var original = selectedCards.FirstOrDefault();
         if (original == null)
             return false;
-        var candidates = BuildCandidates(original).TakeRandom(3, original.Owner.RunState.Rng.CombatCardSelection)
+        var candidates = BuildCandidates(original).TakeRandom(3, original.Owner.RunState.Rng.Niche)
             .ToList();
         if (candidates.Count == 0)
             return false;
@@ -76,8 +78,20 @@ public class MeditationRestSiteOption : ModRestSiteOptionTemplate
         if (picked == null)
             return false;
 
-        await CardCmd.Transform(original, picked);
-        await PlayerCmd.LoseGold(80, Owner);
+        await PlayerCmd.LoseGold(MeditationGoldCost, Owner);
+        var addResult = await CardCmd.Transform(original, picked);
+        if (addResult is not { success: true } r) return false;
+        var newCard = r.cardAdded;
+        var myAsm = typeof(DrawEnchantment).Assembly;
+        var pool = ModelDb.DebugEnchantments
+            .Where(e => !e.IsMock && e.GetType().Assembly == myAsm)
+            .OrderBy(e => e.Id.Entry)
+            .ToList();
+        if (pool.Count > 0)
+        {
+            var pick = pool.TakeRandom(1, Owner.PlayerRng.Transformations).First();
+            CardCmd.Enchant(pick.ToMutable(), newCard, 1);
+        }
 
         return true;
     }
