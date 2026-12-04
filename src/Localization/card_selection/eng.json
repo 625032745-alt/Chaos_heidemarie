@@ -1,7 +1,9 @@
 {
-  "CHAOS_HEIDEMARIE_SELECT_FROM_DRAW_TO_HAND": "Choose {Amount} card from your draw pile to put into your hand.",
-  "CHAOS_HEIDEMARIE_SELECT_FROM_DISCARD_TO_HAND": "Choose {Amount} card from your discard pile to put into your hand.",
-  "CHAOS_HEIDEMARIE_SELECT_FROM_HAND_TO_LINK": "Choose {Amount} card(s) gain to [gold]Link[/gold].",
-  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_FREE": "Choose 1 card to have its cost reduced to 0 this turn.",
-  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_REPLAY": "Choose {Amount} cards in your hand to give [gold]Replay[/gold]"
+  "CHAOS_HEIDEMARIE_SELECT_FROM_DRAW_TO_HAND": "Choose {Amount} cards from your draw pile to put into your hand.",
+  "CHAOS_HEIDEMARIE_SELECT_FROM_DISCARD_TO_HAND": "Choose {Amount} cards from your discard pile to put into your hand.",
+  "CHAOS_HEIDEMARIE_SELECT_FROM_HAND_TO_LINK": "Choose {Amount} cards to give [gold]Link[/gold].",
+  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_FREE": "Choose {Amount} cards to make cost 0 this turn.",
+  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_REPLAY": "Choose {Amount} cards in your hand to give [gold]Replay[/gold].",
+  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_RETAIN": "Choose {Amount} cards in your hand to give [gold]Retain[/gold].",
+  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_TOP": "Choose {Amount} cards in your hand to put on top of your draw pile."
 }

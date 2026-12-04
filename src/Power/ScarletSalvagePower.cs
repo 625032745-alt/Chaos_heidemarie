@@ -1,6 +1,9 @@
-﻿using ChaosHeidemarie.Keywords;
+﻿using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -20,32 +23,18 @@ public class ScarletSalvagePower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/ScarletSalvagePower_Big.png"
     );
 
-    private int _lastTriggerTurn = -1;
-
-    public override async Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
+    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
+        IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        // 只处理自己丢弃的卡牌
-        if (Owner.Player == null || card.Owner != Owner.Player)
-            return;
-
-        // 连接牌不触发
-        if (card.Keywords.Contains(LinkKeywords.Link))
-            return;
-
-        var combatState = Owner.Player.PlayerCombatState;
-        if (combatState == null)
-            return;
-
-        var currentTurn = combatState.TurnNumber;
-
-        // 每回合只能触发一次
-        if (_lastTriggerTurn == currentTurn)
-            return;
-
-        // 先记录触发，避免抽牌引发的其他事件重复触发
-        _lastTriggerTurn = currentTurn;
-
+        if (!participants.Contains(Owner)) return;
         Flash();
-        await CardPileCmd.Draw(choiceContext, Amount, Owner.Player);
+        var pile = PileType.Discard.GetPile(Owner.Player);
+        var source = pile.Cards.Where(c => c.Type == CardType.Skill);
+        var enumerable = source.ToList()
+            .UnstableShuffle(Owner.Player.RunState.Rng.CombatCardSelection).Take(Amount);
+        foreach (var card in enumerable)
+        {
+            await CardPileCmd.Add(card, PileType.Hand);
+        }
     }
 }

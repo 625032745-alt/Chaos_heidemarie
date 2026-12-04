@@ -1,8 +1,9 @@
-﻿using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
+﻿using MegaCrit.Sts2.Core.CardSelection;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Localization;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -20,14 +21,16 @@ public class QuietRadiancePower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/QuietRadiancePower_Big.png"
     );
 
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    private static readonly LocString SelectPrompt =
+        new("card_selection", "CHAOS_HEIDEMARIE_SELECT_CARD_TO_RETAIN");
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        var card = cardPlay.Card;
-        if (card.Type != CardType.Skill)
-            return;
-        if (Owner.Player == null || card.Owner != Owner.Player)
-            return;
+        if (player != Owner.Player) return;
         Flash();
-        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Move, cardPlay);
+        var picked = await CardSelectCmd.FromHand(choiceContext, player,
+            new CardSelectorPrefs(SelectPrompt, Amount), null, this);
+        foreach (var card in picked)
+            CardCmd.ApplySingleTurnRetain(card);
     }
 }

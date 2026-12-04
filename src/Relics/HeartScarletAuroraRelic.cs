@@ -28,8 +28,9 @@ public class HeartScarletAuroraRelic : ModRelicTemplate
 
     public override async Task BeforeCombatStart()
     {
-        var card = Owner.RunState.CreateCard<EffulgentCompressionCard>(Owner);
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(card, PileType.Hand));
+        Flash();
+        await CardPileCmd.AddToCombatAndPreview<EffulgentCompressionCard>(
+            Owner.Creature, PileType.Hand, 1, Owner);
     }
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
@@ -37,6 +38,7 @@ public class HeartScarletAuroraRelic : ModRelicTemplate
     {
         if (side != CombatSide.Player || !participants.Contains(Owner.Creature))
             return;
+        Flash();
         await PowerCmd.Apply<ScarletSwordPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 5m, Owner.Creature,
             null);
     }

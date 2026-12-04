@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -12,7 +13,9 @@ namespace ChaosHeidemarie.Power;
 [RegisterPower]
 public class EmberRetrievalPower : ModPowerTemplate
 {
+    private const string LostKey = "Lost";
     public override PowerType Type => PowerType.Buff;
+
     public override PowerStackType StackType => PowerStackType.Single;
 
     public override PowerAssetProfile AssetProfile => new(
@@ -20,20 +23,16 @@ public class EmberRetrievalPower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/EmberRetrievalPower_Big.png"
     );
 
-    private sealed class Data
-    {
-        public int lost;
-    }
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new(LostKey, 0m)];
 
-    public override int DisplayAmount => GetInternalData<Data>().lost;
-    protected override object InitInternalData() => new Data();
+    public override int DisplayAmount => DynamicVars[LostKey].IntValue;
 
     public override Task AfterPowerAmountChanged(PlayerChoiceContext ctx, PowerModel power, decimal amount,
         Creature? applier, CardModel? cardSource)
     {
         if (amount < 0m && power is ScarletSwordPower && power.Owner == Owner)
         {
-            GetInternalData<Data>().lost += (int)-amount;
+            DynamicVars[LostKey].BaseValue += -amount;
             InvokeDisplayAmountChanged();
         }
 
@@ -42,9 +41,10 @@ public class EmberRetrievalPower : ModPowerTemplate
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext ctx, Player player)
     {
-        var lost = GetInternalData<Data>().lost;
+        var lost = DynamicVars[LostKey].IntValue;
         if (player != Owner.Player || lost <= 0) return;
-        GetInternalData<Data>().lost = 0;
+        Flash();
+        DynamicVars[LostKey].BaseValue = 0m;
         InvokeDisplayAmountChanged();
         await PowerCmd.Apply<ScarletSwordPower>(ctx, Owner, lost, Owner, null);
     }

@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -19,6 +20,8 @@ public class ScarletSwordGuardCard : ModCardTemplate
     public override bool GainsBlock => true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move)];
+    private static readonly LocString SelectPrompt =
+        new("card_selection", "CHAOS_HEIDEMARIE_SELECT_CARD_TO_TOP");
 
     public ScarletSwordGuardCard() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
@@ -28,7 +31,7 @@ public class ScarletSwordGuardCard : ModCardTemplate
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         var cardModel = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Hand.GetPile(Owner), Owner,
-            new CardSelectorPrefs(CardSelectorPrefs.AbsorbSelectionPrompt, 1))).FirstOrDefault();
+            new CardSelectorPrefs(SelectPrompt, 1))).FirstOrDefault();
         if (cardModel != null)
         {
             await CardPileCmd.Add(cardModel, PileType.Draw, CardPilePosition.Top);

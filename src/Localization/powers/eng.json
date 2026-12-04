@@ -81,5 +81,5 @@
   "CHAOS_HEIDEMARIE_POWER_SWORD_GOD_FORM_POWER.smartDescription": "The first time you lose [gold]Aurora Chain[/gold] stacks each turn, regain all stacks lost this way and gain 2 Energy.\nThe first time you lose [gold]Scarlet Sword[/gold] stacks each turn, regain all stacks lost this way and gain {Amount} Block.",
   "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.title": "Ember Retrieval",
   "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.description": "Next turn, regain the [gold]Scarlet Sword[/gold] stacks you lost this turn.",
-  "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.smartDescription": "Next turn, regain the [gold]Scarlet Sword[/gold] stacks you lost this turn, for a total of {DisplayAmount} stacks."
+  "CHAOS_HEIDEMARIE_POWER_EMBER_RETRIEVAL_POWER.smartDescription": "At the start of your turn, gain [blue]{Lost}[/blue] stacks of [gold]Scarlet Sword[/gold]."
 }
