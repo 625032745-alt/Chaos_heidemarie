@@ -47,5 +47,6 @@ public class EmberRetrievalPower : ModPowerTemplate
         DynamicVars[LostKey].BaseValue = 0m;
         InvokeDisplayAmountChanged();
         await PowerCmd.Apply<ScarletSwordPower>(ctx, Owner, lost, Owner, null);
+        await PowerCmd.Remove(this);
     }
 }
