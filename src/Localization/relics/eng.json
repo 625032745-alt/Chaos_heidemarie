@@ -25,5 +25,6 @@
   "CHAOS_HEIDEMARIE_RELIC_HEART_SCARLET_AURORA_RELIC.flavor": "The first light of dawn crystallizes in the heart, and the crimson spirit of the blade never fades.",
   "CHAOS_HEIDEMARIE_RELIC_UNLEASHED_MEMORY_RELIC.title": "Unleashed Memory",
   "CHAOS_HEIDEMARIE_RELIC_UNLEASHED_MEMORY_RELIC.description": "At the start of combat, gain 3 stacks of [gold]Aurora Chain[/gold] and 3 stacks of [gold]Scarlet Sword[/gold].\nThe first time you play a card each turn, gain 2 stacks of [gold]Scarlet Sword[/gold].\nWhenever at least 5 stacks of [gold]Scarlet Sword[/gold] or [gold]Aurora Chain[/gold] are lost, deal 15 damage to ALL enemies and gain 2 Energy.",
-  "CHAOS_HEIDEMARIE_RELIC_UNLEASHED_MEMORY_RELIC.flavor": "Enhances the combat passive effect."
+  "CHAOS_HEIDEMARIE_RELIC_UNLEASHED_MEMORY_RELIC.flavor": "Enhances the combat passive effect.",
+  "SEA_GLASS.CHAOS_HEIDEMARIE_CHARACTER_HEIDEMARIE.title": "Heidemarie Glass"
 }
