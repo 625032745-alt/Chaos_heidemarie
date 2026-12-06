@@ -65,28 +65,23 @@ public class DarkStarWarehouse : ModEventTemplate
 
         await CardCmd.Transform(new CardTransformation(pick, options).Yield(),
             Rng, CardPreviewStyle.EventLayout);
+        await PlayerCmd.GainGold(40, Owner);
     }
 
     private Task Finished()
     {
-        SetEventFinished(L10NLookup($"{Id.Entry}.pages.INITIAL.description"));
+        SetEventFinished(L10NLookup($"{Id.Entry}.pages.LEAVE.description"));
         return Task.CompletedTask;
     }
 
-    private Task GainGold()
+    private async Task GainGold()
     {
-        if (Owner is not { } player)
-            return Task.CompletedTask;
-        PlayerCmd.GainGold(180, player);
-        return Task.CompletedTask;
+        await PlayerCmd.GainGold(180, Owner);
     }
 
-    private Task Hp()
+    private async Task Hp()
     {
-        if (Owner is not { } player)
-            return Task.CompletedTask;
-        CreatureCmd.GainMaxHp(player.Creature, 10);
-        CreatureCmd.Heal(player.Creature, 10);
-        return Task.CompletedTask;
+        await CreatureCmd.GainMaxHp(Owner.Creature, 10);
+        await CreatureCmd.Heal(Owner.Creature, 10);
     }
 }

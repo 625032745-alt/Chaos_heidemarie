@@ -1,0 +1,17 @@
+﻿{
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.title": "暗星所抛弃的仓库",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.description": "发现了在宇宙各地作乱的海盗",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.title": "进入废弃的仓库",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.description": "走近一些，看看这里留下了什么。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.FINISHED.title": "忽略",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.FINISHED.description": "这里没什么值得停留的，你转身离开。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.description": "受伤的暗星船员痛苦的呻吟着",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.TRANSFORM_CARDS.title": "快速支援",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.TRANSFORM_CARDS.description": "将一张[gold]普通[/gold]卡牌随机变换为[blue]罕见[/blue]或[purple]稀有[/purple]卡牌。获得[gold]40[/gold]金币",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_GOLD.title": "搜查暗星袋子",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_GOLD.description": "获得[gold]180[/gold]枚金币。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.title": "喝下恢复浓缩原液",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.description": "获得[green]10[/green]点最大生命值，并回复[green]10[/green]点生命。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.NO_CARD": "你身上没有可以转化的普通卡牌，货架上的东西对你毫无反应。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.loss": "{character}被遗落在[gold]{event}[/gold]深处。"
+}

@@ -1,0 +1,17 @@
+﻿{
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.title": "Dark Star's Abandoned Warehouse",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.description": "You discover a group of pirates who have been wreaking havoc across the universe.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.title": "Enter the Abandoned Warehouse",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.description": "Move closer and see what has been left behind.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.FINISHED.title": "Ignore",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.FINISHED.description": "There is nothing worth staying for. You turn and leave.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.description": "The wounded Dark Star crew members groan in pain.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.TRANSFORM_CARDS.title": "Rapid Assistance",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.TRANSFORM_CARDS.description": "Transform a [gold]Common[/gold] card into a random [blue]Uncommon[/blue] or [purple]Rare[/purple] card. Gain [gold]40[/gold] Gold.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_GOLD.title": "Search Dark Star's Bags",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_GOLD.description": "Gain [gold]180[/gold] Gold.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.title": "Drink the Healing Concentrate",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.description": "Gain [green]10[/green] Max HP and heal [green]10[/green] HP.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.NO_CARD": "You have no Common cards to transform. The items on the shelves show no response to your presence.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.loss": "{character} was left behind in the depths of [gold]{event}[/gold]."
+}

@@ -50,7 +50,7 @@ public static class ModEntry
         foreach (var table in new[]
                  {
                      "characters", "cards", "relics", "card_keywords", "card_selection", "powers", "rest_site_ui",
-                     "enchantments"
+                     "enchantments", "events"
                  })
         {
             MergeLocalizationTable(locManager, table, "eng");
