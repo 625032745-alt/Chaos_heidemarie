@@ -3,11 +3,9 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -66,6 +64,7 @@ public class DarkStarWarehouse : ModEventTemplate
         await CardCmd.Transform(new CardTransformation(pick, options).Yield(),
             Rng, CardPreviewStyle.EventLayout);
         await PlayerCmd.GainGold(40, Owner);
+        SetEventFinished(L10NLookup($"{Id.Entry}.pages.TRANSFORM_CARD_FINISHED.description"));
     }
 
     private Task Finished()
@@ -77,11 +76,13 @@ public class DarkStarWarehouse : ModEventTemplate
     private async Task GainGold()
     {
         await PlayerCmd.GainGold(180, Owner);
+        SetEventFinished(L10NLookup($"{Id.Entry}.pages.GAIN_GOLD_FINISHED.description"));
     }
 
     private async Task Hp()
     {
         await CreatureCmd.GainMaxHp(Owner.Creature, 10);
         await CreatureCmd.Heal(Owner.Creature, 10);
+        SetEventFinished(L10NLookup($"{Id.Entry}.pages.GAIN_HP.description"));
     }
 }
