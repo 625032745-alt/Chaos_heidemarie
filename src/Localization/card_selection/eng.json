@@ -5,5 +5,6 @@
   "CHAOS_HEIDEMARIE_SELECT_CARD_TO_FREE": "Choose {Amount} cards to make cost 0 this turn.",
   "CHAOS_HEIDEMARIE_SELECT_CARD_TO_REPLAY": "Choose {Amount} cards in your hand to give [gold]Replay[/gold].",
   "CHAOS_HEIDEMARIE_SELECT_CARD_TO_RETAIN": "Choose {Amount} cards in your hand to give [gold]Retain[/gold].",
-  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_TOP": "Choose {Amount} cards in your hand to put on top of your draw pile."
+  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_TOP": "Choose {Amount} cards in your hand to put on top of your draw pile.",
+  "CHAOS_HEIDEMARIE_SELECT_FROM_HAND_TO_CLONE": "Choose {Amount} cards to [gold]Clone[/gold]."
 }

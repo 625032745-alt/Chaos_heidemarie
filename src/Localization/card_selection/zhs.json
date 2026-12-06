@@ -5,5 +5,6 @@
   "CHAOS_HEIDEMARIE_SELECT_CARD_TO_FREE": "选择 {Amount} 张本回合费用变为0的牌",
   "CHAOS_HEIDEMARIE_SELECT_CARD_TO_REPLAY": "选择 {Amount} 张手牌添加[gold]重放[/gold]",
   "CHAOS_HEIDEMARIE_SELECT_CARD_TO_RETAIN": "选择 {Amount} 张手牌添加[gold]保留[/gold]",
-  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_TOP": "选择 {Amount} 张手牌放到抽牌堆顶部"
+  "CHAOS_HEIDEMARIE_SELECT_CARD_TO_TOP": "选择 {Amount} 张手牌放到抽牌堆顶部",
+  "CHAOS_HEIDEMARIE_SELECT_FROM_HAND_TO_CLONE": "选择 {Amount} 张牌进行[gold]复制[/gold]"
 }
