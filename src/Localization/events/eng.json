@@ -1,6 +1,6 @@
-﻿{
+{
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.title": "Dark Star's Abandoned Warehouse",
-  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.description": "You discover a group of pirates who have been wreaking havoc across the universe.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.description": "You discover pirates who have been wreaking havoc across the universe.",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.title": "Enter the Abandoned Warehouse",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.description": "Move closer and see what has been left behind.",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.FINISHED.title": "Ignore",
@@ -12,6 +12,9 @@
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_GOLD.description": "Gain [gold]180[/gold] Gold.",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.title": "Drink the Healing Concentrate",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.description": "Gain [green]10[/green] Max HP and heal [green]10[/green] HP.",
-  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.NO_CARD": "You have no Common cards to transform. The items on the shelves show no response to your presence.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.NO_CARD": "You have no Common cards to transform. The items on the shelves do not react to your presence.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.TRANSFORM_CARD_FINISHED.description": "You administer basic first aid to a wounded Dark Star crew member. In gratitude, he gives you a treasured item and some Gold.\n\n“Take it... I have no use for it anymore.”",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_GOLD_FINISHED.description": "You rummage through the bags scattered in the corner. They contain [gold]Gold[/gold] the Dark Star crew had not had time to take with them.\n\nIt seems these pirates weren't entirely penniless after all.",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_HP.description": "You unscrew the container and drink the faintly glowing concentrate in one gulp.\n\nA wave of warmth spreads through your body, gradually easing your fatigue and pain. You feel more resilient than ever.",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.loss": "{character} was left behind in the depths of [gold]{event}[/gold]."
 }

@@ -13,5 +13,8 @@
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.title": "喝下恢复浓缩原液",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.CHOOSE_TYPE.options.GAIN_HP.description": "获得[green]10[/green]点最大生命值，并回复[green]10[/green]点生命。",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.NO_CARD": "你身上没有可以转化的普通卡牌，货架上的东西对你毫无反应。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.TRANSFORM_CARD_FINISHED.description": "你为受伤的暗星船员进行了简单的救治。作为答谢，他将一件珍藏的物品和一些金币交给了你。\n\n「拿去吧……反正我已经用不上了。」",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_GOLD_FINISHED.description": "你翻开了散落在角落里的袋子，里面装着暗星船员尚未来得及带走的[gold]金币[/gold]。\n\n看来，这些海盗也并非一无所有。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_HP.description": "你拧开容器，将散发着微光的浓缩原液一饮而尽。\n\n一股暖流涌遍全身，疲惫与伤痛逐渐消散。你感觉自己的身体比以往更加坚韧。",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.loss": "{character}被遗落在[gold]{event}[/gold]深处。"
 }
