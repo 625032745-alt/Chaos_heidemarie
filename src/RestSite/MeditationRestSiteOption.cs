@@ -45,6 +45,10 @@ public class MeditationRestSiteOption : ModRestSiteOptionTemplate
             or SwordRainCardB
             or SwordRainCardC
             or SwordRainCardD
+            or ThreadLightCardA
+            or ThreadLightCardB
+            or ThreadLightCardC
+            or ThreadLightCardD
             or HeroAllUpgradeCardA
             or HeroAllUpgradeCardB
             or HeroAllUpgradeCardC

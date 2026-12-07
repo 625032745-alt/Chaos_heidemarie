@@ -29,9 +29,12 @@ public class FragmentedDawnCard : ModCardTemplate
     {
         var baseValue = DynamicVars["FragmentedDawn"].IntValue;
         var selected =
-            (await CardSelectCmd.FromHand(choiceContext, Owner, new CardSelectorPrefs(SelectFromHand, baseValue), c => c.Type != CardType.Status,
-                this))
-            .ToList();
+            (await CardSelectCmd.FromHand(choiceContext, Owner, new CardSelectorPrefs(SelectFromHand, baseValue), c =>
+                c.Type != CardType.Status && c is not FragmentedDawnCard
+                                          && c.Type != CardType.Curse
+                                          && c.Type != CardType.Quest
+                                          && !c.IsClone
+                                          && !c.EnergyCost.CostsX, this)).ToList();
         foreach (var card in selected)
         {
             var clone = card.CreateClone();

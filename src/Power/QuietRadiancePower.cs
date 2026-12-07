@@ -1,5 +1,6 @@
 ﻿using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,7 +30,7 @@ public class QuietRadiancePower : ModPowerTemplate
         if (player != Owner.Player) return;
         Flash();
         var picked = await CardSelectCmd.FromHand(choiceContext, player,
-            new CardSelectorPrefs(SelectPrompt, Amount), null, this);
+            new CardSelectorPrefs(SelectPrompt, Amount), c => c.Type == CardType.Skill, this);
         foreach (var card in picked)
             CardCmd.ApplySingleTurnRetain(card);
     }

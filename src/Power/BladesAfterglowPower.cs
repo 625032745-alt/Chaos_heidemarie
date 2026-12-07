@@ -43,8 +43,8 @@ public class BladesAfterglowPower : ModPowerTemplate
             }
 
             item.BaseReplayCount++;
-            await power.ConsumeAsync(new ThrowingPlayerChoiceContext(), 1m, Owner, null);
-            await scarletSwordPower.ConsumeAsync(new ThrowingPlayerChoiceContext(), 1m, Owner, null);
+            await power.ConsumeAsync(choiceContext, 1m, Owner, null);
+            await scarletSwordPower.ConsumeAsync(choiceContext, 1m, Owner, null);
         }
     }
 }

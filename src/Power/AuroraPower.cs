@@ -22,7 +22,7 @@ public class AuroraPower : ModPowerTemplate
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext,
         PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (power is not InherentMemoryPower || amount <= 0m) return;
+        if (power is not InherentMemoryPower || amount <= 0m || power.Owner != Owner) return;
 
         Flash();
         await CardPileCmd.Draw(choiceContext, Amount, Owner.Player);

@@ -34,15 +34,12 @@ public class ScarletPreparationCard : ModCardTemplate
         // 赤光剑不足时，不触发效果
         if (power == null || power.Amount < consumeAmount)
             return;
-        // 选择1张手牌
-        var selected =
-            await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Hand, SelectPrompt, 1);
-
+        var selected = await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Hand, SelectPrompt, 1,
+            c => !c.EnergyCost.CostsX);
         var card = selected.FirstOrDefault();
         if (card == null)
             return;
         await power.ConsumeAsync(choiceContext, consumeAmount, Owner.Creature, this);
-        
         card.SetToFreeThisTurn();
     }
 

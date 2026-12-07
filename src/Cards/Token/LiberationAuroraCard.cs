@@ -28,15 +28,10 @@ public class LiberationAuroraCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var card = cardPlay.Card;
-        var player = card.Owner;
-        var playerCombatState = player.PlayerCombatState;
-        if (playerCombatState == null)
-            return;
-        var cardsToExhaust = playerCombatState.Hand.Cards
-            .Where(c => c is EffulgentBladeCard && c != card)
+        var cardsToExhaust = PileType.Hand.GetPile(Owner).Cards
+            .Where(c => c is EffulgentBladeCard && c != this)
             .ToList();
-        int exhaustedCount = 0;
+        var exhaustedCount = 0;
         foreach (var targetCard in cardsToExhaust)
         {
             await CardCmd.Exhaust(choiceContext, targetCard);
@@ -49,7 +44,7 @@ public class LiberationAuroraCard : ModCardTemplate
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        var effulgentCompressionCard = card.CombatState.CreateCard<EffulgentCompressionCard>(player);
-        await CardCmd.Transform(card, effulgentCompressionCard);
+        var effulgentCompressionCard = CombatState.CreateCard<EffulgentCompressionCard>(Owner);
+        await CardCmd.Transform(this, effulgentCompressionCard);
     }
 }

@@ -21,6 +21,8 @@ public class InterwovenPower : ModPowerTemplate
 
     public override async Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
     {
+        if (card.Owner.Creature != Owner)
+            return;
         if (!card.Keywords.Contains(LinkKeywords.Link)) return;
         Flash();
         await PlayerCmd.GainEnergy(Amount, Owner.Player);

@@ -42,11 +42,14 @@ public class EmberRetrievalPower : ModPowerTemplate
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext ctx, Player player)
     {
         var lost = DynamicVars[LostKey].IntValue;
-        if (player != Owner.Player || lost <= 0) return;
-        Flash();
-        DynamicVars[LostKey].BaseValue = 0m;
-        InvokeDisplayAmountChanged();
-        await PowerCmd.Apply<ScarletSwordPower>(ctx, Owner, lost, Owner, null);
+        if (player != Owner.Player) return;
+        if (lost > 0)
+        {
+            Flash();
+            DynamicVars[LostKey].BaseValue = 0m;
+            InvokeDisplayAmountChanged();
+            await PowerCmd.Apply<ScarletSwordPower>(ctx, Owner, lost, Owner, null);
+        }
         await PowerCmd.Remove(this);
     }
 }

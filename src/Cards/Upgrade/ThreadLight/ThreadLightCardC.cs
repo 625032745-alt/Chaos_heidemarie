@@ -26,11 +26,8 @@ public class ThreadLightCardC : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var thisCard = cardPlay.Card;
-        var player = thisCard.Owner;
-        var combatState = player.PlayerCombatState;
-        var cardsToPlay = combatState.Hand.Cards
-            .Where(c => c != thisCard && c.Keywords.Contains(LinkKeywords.Link)).ToList();
+        var cardsToPlay = PileType.Hand.GetPile(Owner).Cards
+            .Where(c => c != this && c.Keywords.Contains(LinkKeywords.Link)).ToList();
         foreach (var card in cardsToPlay)
         {
             _cards.Add(card);
