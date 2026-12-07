@@ -28,12 +28,9 @@ public class DawnSanctuaryCard : ModCardTemplate
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-        var select = await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Hand,
+        var selected = await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Hand,
             CardSelectorPrefs.DiscardSelectionPrompt, 2);
-        if (select.Count > 0)
-        {
-            await CardCmd.Discard(choiceContext, select);
-        }
+        await CardCmd.Discard(choiceContext, selected);
 
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
     }

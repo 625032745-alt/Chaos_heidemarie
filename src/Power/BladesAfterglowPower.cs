@@ -1,8 +1,5 @@
 ﻿using MegaCrit.Sts2.Core.CardSelection;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -37,11 +34,6 @@ public class BladesAfterglowPower : ModPowerTemplate
             new CardSelectorPrefs(SelectPrompt, 1), null, this);
         foreach (var item in cardToTransfigure)
         {
-            if (!item.EnergyCost.CostsX && item.EnergyCost.GetWithModifiers(CostModifiers.None) >= 0)
-            {
-                item.EnergyCost.AddThisCombat(1);
-            }
-
             item.BaseReplayCount++;
             await power.ConsumeAsync(choiceContext, 1m, Owner, null);
             await scarletSwordPower.ConsumeAsync(choiceContext, 1m, Owner, null);

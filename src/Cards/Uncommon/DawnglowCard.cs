@@ -32,12 +32,9 @@ public class DawnglowCard : ModCardTemplate
             .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(choiceContext);
         await CardPileCmd.Draw(choiceContext, 2, Owner);
-        var select = await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Hand,
+        var selected = await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Hand,
             CardSelectorPrefs.DiscardSelectionPrompt, 2);
-        foreach (var card in select)
-        {
-            await CardCmd.Discard(choiceContext, card);
-        }
+        await CardCmd.Discard(choiceContext, selected);
     }
 
     protected override void OnUpgrade()
