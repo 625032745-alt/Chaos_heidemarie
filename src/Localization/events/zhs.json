@@ -1,6 +1,7 @@
 ﻿{
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.title": "暗星所抛弃的仓库",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.description": "发现了在宇宙各地作乱的海盗",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.LEAVE.description": "你离开了仓库~",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.title": "进入废弃的仓库",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.NEXT_PAGE.description": "走近一些，看看这里留下了什么。",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.INITIAL.options.FINISHED.title": "忽略",
@@ -15,6 +16,6 @@
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.NO_CARD": "你身上没有可以转化的普通卡牌，货架上的东西对你毫无反应。",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.TRANSFORM_CARD_FINISHED.description": "你为受伤的暗星船员进行了简单的救治。作为答谢，他将一件珍藏的物品和一些金币交给了你。\n\n「拿去吧……反正我已经用不上了。」",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_GOLD_FINISHED.description": "你翻开了散落在角落里的袋子，里面装着暗星船员尚未来得及带走的[gold]金币[/gold]。\n\n看来，这些海盗也并非一无所有。",
-  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_HP.description": "你拧开容器，将散发着微光的浓缩原液一饮而尽。\n\n一股暖流涌遍全身，疲惫与伤痛逐渐消散。你感觉自己的身体比以往更加坚韧。",
+  "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.pages.GAIN_HP_FINISHED.description": "你拧开容器，将散发着微光的浓缩原液一饮而尽。\n\n一股暖流涌遍全身，疲惫与伤痛逐渐消散。你感觉自己的身体比以往更加坚韧。",
   "CHAOS_HEIDEMARIE_EVENT_DARK_STAR_WAREHOUSE.loss": "{character}被遗落在[gold]{event}[/gold]深处。"
 }

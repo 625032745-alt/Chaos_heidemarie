@@ -83,6 +83,6 @@ public class DarkStarWarehouse : ModEventTemplate
     {
         await CreatureCmd.GainMaxHp(Owner.Creature, 10);
         await CreatureCmd.Heal(Owner.Creature, 10);
-        SetEventFinished(L10NLookup($"{Id.Entry}.pages.GAIN_HP.description"));
+        SetEventFinished(L10NLookup($"{Id.Entry}.pages.GAIN_HP_FINISHED.description"));
     }
 }
