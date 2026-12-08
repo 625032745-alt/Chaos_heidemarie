@@ -30,6 +30,6 @@ public class ChainlightTrailPower : ModPowerTemplate
         if (!card.Keywords.Contains(LinkKeywords.Link))
             return;
         Flash();
-        await CardPileCmd.Draw(choiceContext, Owner.Player);
+        await CardPileCmd.Draw(choiceContext, Amount, Owner.Player);
     }
 }
