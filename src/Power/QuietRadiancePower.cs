@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.CardSelection;
+﻿using ChaosHeidemarie.Cards.Base;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -29,8 +29,8 @@ public class QuietRadiancePower : ModPowerTemplate
     {
         if (player != Owner.Player) return;
         Flash();
-        var picked = await CardSelectCmd.FromHand(choiceContext, player,
-            new CardSelectorPrefs(SelectPrompt, Amount), c => c.Type == CardType.Skill, this);
+        var picked = await CardSelectionHelper.SelectFromPile(choiceContext, player, PileType.Hand, SelectPrompt,
+            Amount, c => c.Type == CardType.Skill);
         foreach (var card in picked)
             CardCmd.ApplySingleTurnRetain(card);
     }

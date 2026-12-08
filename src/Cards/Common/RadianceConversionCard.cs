@@ -28,7 +28,7 @@ public class RadianceConversionCard : ModCardTemplate
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         var power = Owner.Creature.GetPower<ScarletSwordPower>();
-        if (power != null)
+        if (power is { Amount: >= 2 })
         {
             await power.ConsumeAsync(choiceContext, 2, Owner.Creature, this);
             await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
