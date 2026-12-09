@@ -14,6 +14,7 @@ public class DawnGuidancePower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+
     public override PowerAssetProfile AssetProfile => new(
         IconPath: "res://ArtWorks/images/power/DawnGuidancePower_Small.png",
         BigIconPath: "res://ArtWorks/images/power/DawnGuidancePower_Big.png"
@@ -23,15 +24,11 @@ public class DawnGuidancePower : ModPowerTemplate
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var card = cardPlay.Card;
-        if (card.Type != CardType.Attack) return;
-        if (Owner?.Player == null || card.Owner != Owner.Player) return;
+        if (cardPlay.Card.Type != CardType.Attack) return;
+        if (Owner?.Player == null || cardPlay.Card.Owner != Owner.Player) return;
 
         var before = Owner.GetPower<InherentMemoryPower>()?.Amount ?? 0m;
-
-        await PowerCmd.Apply<InherentMemoryPower>(choiceContext, Owner, Amount, Owner, card);
-
-        // 上限钳制可能少给，按实际差额记账
+        await PowerCmd.Apply<InherentMemoryPower>(choiceContext, Owner, Amount, Owner, cardPlay.Card);
         var after = Owner.GetPower<InherentMemoryPower>()?.Amount ?? 0m;
         if (after > before) _grantedThisTurn += after - before;
     }
@@ -39,16 +36,18 @@ public class DawnGuidancePower : ModPowerTemplate
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (side != CombatSide.Player) return;
+        if (!participants.Contains(Owner) || side != CombatSide.Player) return;
 
-        if (_grantedThisTurn > 0m)
+        var granted = _grantedThisTurn;
+        _grantedThisTurn = 0m;
+
+        var memory = Owner.GetPower<InherentMemoryPower>();
+        if (memory != null && granted > 0m && memory.Amount > 0m)
         {
-            var memory = Owner.GetPower<InherentMemoryPower>();
-            if (memory != null)
-                await PowerCmd.ModifyAmount(choiceContext, memory, -_grantedThisTurn, Owner, null);
+            var deduct = Math.Min(granted, memory.Amount);
+            await PowerCmd.ModifyAmount(choiceContext, memory, -deduct, Owner, null);
         }
 
-        _grantedThisTurn = 0m;
         await PowerCmd.Remove(this);
     }
 }

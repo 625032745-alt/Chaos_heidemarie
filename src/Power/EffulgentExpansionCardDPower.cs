@@ -1,8 +1,8 @@
 ﻿using ChaosHeidemarie.Cards.Base;
 using ChaosHeidemarie.Cards.Token;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -23,14 +23,10 @@ public class EffulgentExpansionCardDPower : ModPowerTemplate
         BigIconPath: "res://ArtWorks/images/power/EffulgentExpansionCardDPower_Big.png"
     );
 
-    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
-        IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (side == CombatSide.Player)
-        {
-            if (Owner.Player is { } player) await CardGenerationHelper.GenerateEffulgentBlades(player, 2);
-        }
+        if (player != Owner.Player) return;
+        await CardGenerationHelper.GenerateEffulgentBlades(player, 2);
     }
 
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,

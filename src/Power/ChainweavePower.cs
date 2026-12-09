@@ -16,12 +16,14 @@ public class ChainweavePower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+
     public override PowerAssetProfile AssetProfile => new(
         IconPath: "res://ArtWorks/images/power/ChainweavePower_Small.png",
         BigIconPath: "res://ArtWorks/images/power/ChainweavePower_Big.png"
     );
 
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource,
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
+        CardModel? cardSource,
         CardPlay? cardPlay)
     {
         if (!props.IsPoweredAttack()) return 0m;
@@ -31,11 +33,10 @@ public class ChainweavePower : ModPowerTemplate
         return powerAmount * Amount;
     }
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+        IEnumerable<Creature> participants)
     {
-        if (side == CombatSide.Player)
-        {
-            await PowerCmd.Remove(this);
-        }
+        if (!participants.Contains(Owner) || side != CombatSide.Player) return;
+        await PowerCmd.Remove(this);
     }
 }
