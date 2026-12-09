@@ -25,6 +25,13 @@ public class SwordGodFormPower : ModPowerTemplate
     private int _lastAuroraTriggerTurn = -1;
     private int _lastScarletTriggerTurn = -1;
 
+    public override Task BeforeCombatStart()
+    {
+        _lastAuroraTriggerTurn = -1;
+        _lastScarletTriggerTurn = -1;
+        return Task.CompletedTask;
+    }
+
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
         decimal amount, Creature? applier, CardModel? cardSource)
     {

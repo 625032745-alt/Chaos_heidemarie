@@ -37,6 +37,12 @@ public class InherentMemoryPower : ModPowerTemplate
 
     private decimal GetRemainingAmount() => Math.Max(0m, GetMaxAmount() - Amount);
 
+    public override Task BeforeCombatStart()
+    {
+        _lastLinkTriggerTurn = -1;
+        return base.BeforeCombatStart();
+    }
+
     public override bool TryModifyPowerAmountReceived(PowerModel canonicalPower, Creature target, decimal amount,
         Creature? applier, out decimal modifiedAmount)
     {
