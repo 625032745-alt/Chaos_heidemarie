@@ -28,7 +28,7 @@ public class CrimsonBladeCard : ModCardTemplate
         .OfType<PowerReceivedEntry>()
         .Where(e => e.HappenedThisTurn(CombatState)
                     && e.Actor == Owner.Creature
-                    && e.Power is InherentMemoryPower   // 换成你的指定 Power
+                    && e.Power is ScarletSwordPower
                     && e.Amount < 0m)
         .Sum(e => -e.Amount);
 
