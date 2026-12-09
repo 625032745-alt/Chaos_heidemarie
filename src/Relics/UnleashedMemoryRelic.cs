@@ -53,7 +53,7 @@ public class UnleashedMemoryRelic : ModRelicTemplate
         decimal amount, Creature? applier,
         CardModel? cardSource)
     {
-        if (power is not InherentMemoryPower || power is not ScarletSwordPower) return;
+        if (power is not InherentMemoryPower && power is not ScarletSwordPower) return;
         if (power.Owner != Owner.Creature)
             return;
         if (amount > -5m)

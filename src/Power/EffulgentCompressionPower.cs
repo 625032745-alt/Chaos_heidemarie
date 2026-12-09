@@ -25,6 +25,8 @@ public class EffulgentCompressionPower : ModPowerTemplate
     {
         if (card is not EffulgentCompressionCard)
             return;
+        if (card.Owner.Creature != Owner)
+            return;
         var player = card.Owner;
         var combatState = card.CombatState;
         if (combatState == null)

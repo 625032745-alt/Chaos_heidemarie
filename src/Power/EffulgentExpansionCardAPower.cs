@@ -1,5 +1,4 @@
-﻿using ChaosHeidemarie.Cards;
-using ChaosHeidemarie.Cards.Token;
+﻿using ChaosHeidemarie.Cards.Token;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -17,6 +16,7 @@ public class EffulgentExpansionCardAPower : ModPowerTemplate
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
+
     public override PowerAssetProfile AssetProfile => new(
         IconPath: "res://ArtWorks/images/power/EffulgentExpansionCardAPower_Small.png",
         BigIconPath: "res://ArtWorks/images/power/EffulgentExpansionCardAPower_Big.png"
@@ -34,20 +34,23 @@ public class EffulgentExpansionCardAPower : ModPowerTemplate
 
     public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var card = cardPlay.Card;
-        if (card is EffulgentBladeCard)
-        {
-            Flash();
-            await PowerCmd.Decrement(this);
-        }
+        await ConsumeAsync(cardPlay.Card);
     }
 
     public override async Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
     {
-        if (card is EffulgentBladeCard)
-        {
-            Flash();
-            await PowerCmd.Decrement(this);
-        }
+        await ConsumeAsync(card);
+    }
+
+    private async Task ConsumeAsync(CardModel card)
+    {
+        if (card.Owner.Creature != Owner)
+            return;
+
+        if (card is not EffulgentBladeCard)
+            return;
+
+        Flash();
+        await PowerCmd.Decrement(this);
     }
 }
