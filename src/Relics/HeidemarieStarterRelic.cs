@@ -24,6 +24,7 @@ public sealed class HeidemarieStarterRelic : ModRelicTemplate
     public override async Task BeforeCombatStart()
     {
         Flash();
+        _lastTriggerTurn = -1;
         await PowerCmd.Apply<InherentMemoryPower>(
             new ThrowingPlayerChoiceContext(), Owner.Creature, 1m, Owner.Creature, null);
     }

@@ -27,6 +27,7 @@ public class UnleashedMemoryRelic : ModRelicTemplate
     public override async Task BeforeCombatStart()
     {
         Flash();
+        _lastTriggerTurn = -1;
         await PowerCmd.Apply<InherentMemoryPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 3m, Owner.Creature,
             null);
         await PowerCmd.Apply<ScarletSwordPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 3m, Owner.Creature,

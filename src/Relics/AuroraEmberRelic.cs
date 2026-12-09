@@ -28,6 +28,13 @@ public class AuroraEmberRelic : ModRelicTemplate
         BigIconPath: "res://ArtWorks/images/relic/AuroraEmberRelic_Big.png"
     );
 
+    public override Task BeforeCombatStart()
+    {
+        Flash();
+        _lastTurn = -1;
+        return Task.CompletedTask;
+    }
+
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext,
         PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {

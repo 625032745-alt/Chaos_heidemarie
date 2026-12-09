@@ -56,7 +56,7 @@ public sealed class LingeringHourglassRelic : ModRelicTemplate
             return;
 
         // 只处理当前费用为0的牌
-        if (cardPlay.Card.EnergyCost.Canonical == 0 && !cardPlay.Card.EnergyCost.CostsX)
+        if (cardPlay.Card.EnergyCost.GetResolved() == 0 && !cardPlay.Card.EnergyCost.CostsX)
         {
             _triggerCount++;
             Flash();
