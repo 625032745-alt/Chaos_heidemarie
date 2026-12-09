@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -45,14 +46,15 @@ public class RemorseCard : ModCardTemplate
     public override async Task AfterCombatEnd(CombatRoom _)
     {
         var pile = Pile;
-        if (pile != null && pile.Type == PileType.Deck)
+        if (pile == null || pile.Type != PileType.Deck)
         {
-            CombatsSeen++;
-            if (CombatsSeen >= 6 && Pile.Type == PileType.Deck)
-            {
-                var bladeParadiseCard = CombatState.CreateCard<BladeParadiseCard>(Owner);
-                await CardCmd.Transform(this, bladeParadiseCard);
-            }
+            return;
+        }
+
+        CombatsSeen++;
+        if (CombatsSeen >= MaxCombats && Pile?.Type == PileType.Deck)
+        {
+            await CardCmd.TransformTo<BladeParadiseCard>(this, CardPreviewStyle.EventLayout);
         }
     }
 }
