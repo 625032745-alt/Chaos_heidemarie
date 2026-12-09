@@ -17,13 +17,11 @@ public class EffulgentExpansionPower : ModPowerTemplate
         IconPath: "res://ArtWorks/images/power/EffulgentExpansionPower_Small.png",
         BigIconPath: "res://ArtWorks/images/power/EffulgentExpansionPower_Big.png"
     );
-    
+
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (side == CombatSide.Player)
-        {
-            await PowerCmd.Remove(this);
-        }
+        if (!participants.Contains(Owner) || side != CombatSide.Player) return;
+        await PowerCmd.Remove(this);
     }
 }

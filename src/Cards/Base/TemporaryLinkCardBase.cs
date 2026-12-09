@@ -44,9 +44,9 @@ public abstract class TemporaryLinkCardBase : ModCardTemplate
     public override Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (side == CombatSide.Player)
-            ClearTemporaryLinks();
+        if (!participants.Contains(Owner.Creature) || side != CombatSide.Player) return Task.CompletedTask;
 
+        ClearTemporaryLinks();
         return Task.CompletedTask;
     }
 
