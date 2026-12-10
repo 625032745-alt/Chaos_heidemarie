@@ -35,7 +35,7 @@ public class DawnPierceCard : ModCardTemplate
             .Execute(choiceContext);
         var power = Owner.Creature.GetPower<InherentMemoryPower>();
         var targetBlock = cardPlay.Target.Block;
-        if (power != null && targetBlock > 0)
+        if (power is { Amount: >= 2 } && targetBlock > 0)
         {
             await power.ConsumeAsync(choiceContext, 2, Owner.Creature, this);
             await CreatureCmd.LoseBlock(choiceContext, cardPlay.Target, targetBlock, Owner.Creature);
