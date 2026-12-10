@@ -1,6 +1,5 @@
 ﻿using ChaosHeidemarie.Content;
 using ChaosHeidemarie.Keywords;
-using ChaosHeidemarie.Power;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,8 +20,7 @@ public class ChainSlashCard : ModCardTemplate
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(5, ValueProp.Move), new("ChainSlash", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("ChainSlash", 5)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
