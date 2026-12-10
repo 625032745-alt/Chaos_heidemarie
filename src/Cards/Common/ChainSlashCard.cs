@@ -20,7 +20,8 @@ public class ChainSlashCard : ModCardTemplate
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("ChainSlash", 5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(6, ValueProp.Move), new BlockVar(6, ValueProp.Move)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
@@ -34,17 +35,18 @@ public class ChainSlashCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars["ChainSlash"].BaseValue)
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars["ChainSlash"].BaseValue, ValueProp.Move, cardPlay);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.BaseValue, ValueProp.Move, cardPlay);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["ChainSlash"].UpgradeValueBy(7);
+        DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Block.UpgradeValueBy(4);
     }
 
     public override decimal ModifyBlockAdditive(Creature target, decimal block, ValueProp props, CardModel? cardSource,
@@ -52,6 +54,6 @@ public class ChainSlashCard : ModCardTemplate
     {
         if (target != Owner.Creature || !props.IsPoweredAttack()) return 0m;
         if (cardSource != this) return 0;
-        return WasDiscardAppliedThisTurn ? DynamicVars["ChainSlash"].BaseValue : 0;
+        return WasDiscardAppliedThisTurn ? DynamicVars.Damage.BaseValue : 0;
     }
 }

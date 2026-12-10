@@ -43,6 +43,6 @@ public class ChainBurstCard : ModCardTemplate
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

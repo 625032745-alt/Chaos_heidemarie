@@ -84,7 +84,7 @@
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.title": "Dawnglow",
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.description": "Deal {Damage:diff()} damage.\nDraw 2 cards.\nDiscard 2 cards.",
   "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.title": "Chain Slash",
-  "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.description": "Deal {Damage:diff()} damage and gain {ChainSlash:diff()} Block.\nIf you have discarded a card this turn, gain {ChainSlash:diff()} additional Block.",
+  "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.description": "Deal {Damage:diff()} damage and gain {Damage:diff()} Block.\nIf you discarded a card this turn, gain {Damage:diff()} additional Block.",
   "CHAOS_HEIDEMARIE_CARD_AURORA_GLEAM_CARD.title": "Aurora Gleam",
   "CHAOS_HEIDEMARIE_CARD_AURORA_GLEAM_CARD.description": "Deal {Damage:diff()} damage.\nAttack {Repeat:diff()} additional times based on the number of cards discarded this turn.",
   "CHAOS_HEIDEMARIE_CARD_RADIANT_SHIELD_CARD.title": "Radiant Shield",

@@ -84,7 +84,7 @@
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.title": "曦华",
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.description": "造成 {Damage:diff()} 点伤害\n抽 2 张牌\n丢弃 2 张牌",
   "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.title": "链斩",
-  "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.description": "造成 {Damage:diff()} 点伤害并获得 {ChainSlash:diff()} 点格挡。\n若本回合丢弃过牌，额外获得 {ChainSlash:diff()} 点格挡",
+  "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.description": "造成 {Damage:diff()} 点伤害并获得 {Damage:diff()} 点格挡。\n若本回合丢弃过牌，额外获得 {Damage:diff()} 点格挡",
   "CHAOS_HEIDEMARIE_CARD_AURORA_GLEAM_CARD.title": "极芒",
   "CHAOS_HEIDEMARIE_CARD_AURORA_GLEAM_CARD.description": "造成 {Damage:diff()} 点伤害。\n根据本回合丢弃的牌数，额外攻击 {Repeat:diff()} 次",
   "CHAOS_HEIDEMARIE_CARD_RADIANT_SHIELD_CARD.title": "光辉之盾",

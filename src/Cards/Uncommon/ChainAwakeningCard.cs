@@ -16,7 +16,7 @@ public class ChainAwakeningCard : ModCardTemplate
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new("ChainAwakening", 6), new EnergyVar(3)];
+        [new("ChainAwakening", 5), new EnergyVar(3)];
 
     public ChainAwakeningCard() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
