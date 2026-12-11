@@ -15,13 +15,13 @@ namespace ChaosHeidemarie.Cards.Common;
 [RegisterCard(typeof(HeidemarieCardPool))]
 public class CrimsonBreachCard : ModCardTemplate
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
     
-    public CrimsonBreachCard() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+    public CrimsonBreachCard() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
     }
 
@@ -41,6 +41,6 @@ public class CrimsonBreachCard : ModCardTemplate
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

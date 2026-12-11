@@ -1,8 +1,11 @@
-﻿using ChaosHeidemarie.Content;
+﻿using ChaosHeidemarie.Cards.Base;
+using ChaosHeidemarie.Content;
+using ChaosHeidemarie.Keywords;
 using ChaosHeidemarie.Power;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -15,10 +18,10 @@ public class ChainRepriseCard : ModCardTemplate
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8m, ValueProp.Move)];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
 
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
+    private static readonly LocString SelectFromDraw = new("card_selection", "CHAOS_HEIDEMARIE_SELECT_FROM_HAND_TO_LINK");
 
     public ChainRepriseCard() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
@@ -31,19 +34,17 @@ public class ChainRepriseCard : ModCardTemplate
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-    }
-
-    protected override CardLocation GetResultLocationForCardPlay()
-    {
-        var resultLocationForCardPlay = base.GetResultLocationForCardPlay();
-        var power = Owner.Creature.GetPowerAmount<InherentMemoryPower>();
-        if (resultLocationForCardPlay.pileType == PileType.Discard && power >= 3)
+        var power = Owner.Creature.GetPower<InherentMemoryPower>();
+        if (power is { Amount: >= 2 })
         {
-            resultLocationForCardPlay.pileType = PileType.Draw;
-            resultLocationForCardPlay.position = CardPilePosition.Top;
-            SetToFreeThisTurn();
+            var selected =
+                await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Draw, SelectFromDraw, 2);
+            foreach (var card in selected)
+            {
+                card.AddKeyword(LinkKeywords.Link);
+            }
+            await power.ConsumeAsync(choiceContext, 2, Owner.Creature, this);
         }
-        return resultLocationForCardPlay;
     }
 
     protected override void OnUpgrade()

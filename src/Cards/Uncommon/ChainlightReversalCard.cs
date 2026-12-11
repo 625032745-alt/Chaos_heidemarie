@@ -1,9 +1,10 @@
-﻿using ChaosHeidemarie.Content;
-using ChaosHeidemarie.Keywords;
+﻿using ChaosHeidemarie.Cards.Base;
+using ChaosHeidemarie.Content;
 using ChaosHeidemarie.Power;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -19,8 +20,11 @@ public class ChainlightReversalCard : ModCardTemplate
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
-    
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new CardsVar(4)];
+
+    private static readonly LocString SelectFromDrawToHand =
+        new("card_selection", "CHAOS_HEIDEMARIE_SELECT_FROM_DRAW_TO_HAND");
+
     public ChainlightReversalCard() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
     }
@@ -32,16 +36,31 @@ public class ChainlightReversalCard : ModCardTemplate
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        var power = Owner.Creature.GetPower<InherentMemoryPower>();
-        if (power is { Amount: >= 2 })
+        var drawPile = PileType.Draw.GetPile(Owner);
+        if (drawPile.Cards.Count == 0)
         {
-            await power.ConsumeAsync(choiceContext, 2m, Owner.Creature, this);
-            await CardPileCmd.Draw(choiceContext, 2m, Owner);
+            await CardPileCmd.ShuffleIfNecessary(choiceContext, Owner);
         }
+
+        var topCards = drawPile.Cards.Take(DynamicVars.Cards.IntValue).ToList();
+        if (topCards.Count == 0)
+            return;
+        var count = 1;
+        var power = Owner.Creature.GetPower<InherentMemoryPower>();
+        if (power is { Amount: >= 2 }) count = 2;
+        var picked = await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Draw, SelectFromDrawToHand,
+            count, topCards.Contains);
+        foreach (var c in picked)
+            await CardPileCmd.Add(c, PileType.Hand);
+
+        var rest = topCards.Except(picked).Where(c => c.Pile == drawPile).ToList();
+        if (rest.Count > 0)
+            await CardPileCmd.Add(rest, drawPile);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }
