@@ -22,7 +22,9 @@ public class BladeParadiseCard : ModCardTemplate
     public override CardAssetProfile AssetProfile =>
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(30, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(30, ValueProp.Move), new CardsVar(20), new ExtraDamageVar(5)];
+
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
     private int _discardedCount;
 
@@ -44,7 +46,8 @@ public class BladeParadiseCard : ModCardTemplate
 
     public override Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
     {
-        if (_discardedCount < 20)
+        var baseValue = DynamicVars.Cards.BaseValue;
+        if (_discardedCount < baseValue)
         {
             _discardedCount++;
         }
@@ -57,12 +60,14 @@ public class BladeParadiseCard : ModCardTemplate
     {
         if (dealer != Owner.Creature || !props.IsPoweredAttack()) return 0m;
         if (cardSource != this) return 0;
-        return 5 * _discardedCount;
+        return DynamicVars.ExtraDamage.BaseValue * _discardedCount;
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(5m);
+        DynamicVars.Damage.UpgradeValueBy(10);
+        DynamicVars.Cards.UpgradeValueBy(10);
+        DynamicVars.ExtraDamage.UpgradeValueBy(5);
     }
 
     private static async Task PlayVideoAsync(Node parent, string path, double timeoutSeconds)

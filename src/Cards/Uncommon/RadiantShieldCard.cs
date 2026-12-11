@@ -1,5 +1,4 @@
 ﻿using ChaosHeidemarie.Content;
-using ChaosHeidemarie.Keywords;
 using ChaosHeidemarie.Power;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -19,14 +18,13 @@ public class RadiantShieldCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        ModCardVars.Int("BlockAmount", 8m),
-        ModCardVars.ComputedBlock("BlockValue", static ctx =>
+        ModCardVars.ComputedBlock("Block", static ctx =>
         {
-            var blockAmount = ctx.GetCardBaseValueOrDefault("BlockAmount", 8m);
-            if (!ctx.HasSourceCreature) return blockAmount;
+            var baseValue = ctx.BaseValue;
+            if (!ctx.HasSourceCreature) return baseValue;
             var powerAmount = ctx.SourceCreature.GetPowerAmount<InherentMemoryPower>();
-            return blockAmount + powerAmount * 2;
-        })
+            return baseValue + powerAmount * 2;
+        }, 8m)
     ];
 
     public override CardAssetProfile AssetProfile =>
@@ -38,12 +36,11 @@ public class RadiantShieldCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.EvaluateValueOrDefault("BlockValue"), ValueProp.Move,
-            cardPlay);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.EvaluateValueOrDefault("Block"), ValueProp.Move, cardPlay);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["BlockAmount"].UpgradeValueBy(3);
+        DynamicVars["Block"].UpgradeValueBy(3);
     }
 }

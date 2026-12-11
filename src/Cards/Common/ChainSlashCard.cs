@@ -4,11 +4,10 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Cards.DynamicVars;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -21,13 +20,21 @@ public class ChainSlashCard : ModCardTemplate
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(6, ValueProp.Move), new BlockVar(6, ValueProp.Move)];
+    [
+        new DamageVar(6, ValueProp.Move),
+        new BlockVar(6, ValueProp.Move),
+        ModCardVars.ComputedBlock("ExtraBlock", static ctx =>
+        {
+            if (!ctx.HasCombatState || !ctx.HasSourceCreature) return 0m;
+            var wasDiscardAppliedThisTurn = CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>()
+                .Any(e => e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
+            if (!wasDiscardAppliedThisTurn) return 0m;
+            return ctx.BaseValue;
+        }, 6m)
+    ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
-
-    private bool WasDiscardAppliedThisTurn => CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>()
-        .Any(e => e.HappenedThisTurn(CombatState) && e.Actor == Owner.Creature);
 
     public ChainSlashCard() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
@@ -40,20 +47,14 @@ public class ChainSlashCard : ModCardTemplate
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.BaseValue, ValueProp.Move, cardPlay);
+        var blockBaseValue = DynamicVars.Block.BaseValue;
+        var extraBlock = DynamicVars.EvaluateValueOrDefault("ExtraBlock");
+        await CreatureCmd.GainBlock(Owner.Creature, blockBaseValue + extraBlock, ValueProp.Move, cardPlay);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(4);
         DynamicVars.Block.UpgradeValueBy(4);
-    }
-
-    public override decimal ModifyBlockAdditive(Creature target, decimal block, ValueProp props, CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        if (target != Owner.Creature || !props.IsPoweredAttack()) return 0m;
-        if (cardSource != this) return 0;
-        return WasDiscardAppliedThisTurn ? DynamicVars.Damage.BaseValue : 0;
     }
 }

@@ -4,11 +4,9 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Cards.DynamicVars;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -23,10 +21,19 @@ public class AfterglowPursuitCard : ModCardTemplate
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [LinkKeywords.Link];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move)];
-
-    private int DiscardThisTurnCount => CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>().Count(e =>
-        e.HappenedThisTurn(CombatState) && e.Actor == Owner.Creature);
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        ModCardVars.Int("ExtraDamage", 6m),
+        ModCardVars.ComputedDamage("Damage", static ctx =>
+        {
+            var extraDamage = ctx.GetCardBaseValueOrDefault("ExtraDamage");
+            var baseValue = ctx.BaseValue;
+            if (!ctx.HasSourceCreature || !ctx.HasCombatState) return baseValue;
+            var discardThisTurnCount = CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>().Count(e =>
+                e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
+            return extraDamage * discardThisTurnCount;
+        }, 6m)
+    ];
 
     public AfterglowPursuitCard() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
@@ -34,24 +41,15 @@ public class AfterglowPursuitCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        await DamageCmd.Attack(DynamicVars.EvaluateValueOrDefault("Damage"))
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }
 
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        if (cardSource != this) return 0;
-        if (dealer != Owner.Creature || !props.IsPoweredAttack()) return 0m;
-        return DiscardThisTurnCount * DynamicVars.Damage.BaseValue;
-    }
-
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars["Damage"].UpgradeValueBy(3);
     }
 }
