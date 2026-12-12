@@ -1,6 +1,7 @@
 ﻿using ChaosHeidemarie.Cards.Base;
 using ChaosHeidemarie.Content;
 using ChaosHeidemarie.Keywords;
+using ChaosHeidemarie.Power;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -20,6 +21,7 @@ public class SunderedGlowCard : ModCardTemplate
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [RestKeyword.REST];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
 
     public SunderedGlowCard() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -33,10 +35,10 @@ public class SunderedGlowCard : ModCardTemplate
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await SelectFromHandPile(choiceContext, Owner, cardPlay);
+        await SelectFromHandPile(choiceContext, Owner);
     }
 
-    private async Task SelectFromHandPile(PlayerChoiceContext ctx, Player player, CardPlay cardPlay)
+    private async Task SelectFromHandPile(PlayerChoiceContext ctx, Player player)
     {
         var selected = await CardSelectionHelper.SelectFromPile(
             ctx, player, PileType.Hand, CardSelectorPrefs.DiscardSelectionPrompt, 1);
@@ -44,13 +46,10 @@ public class SunderedGlowCard : ModCardTemplate
         if (picked != null)
         {
             await CardCmd.Discard(ctx, picked);
-            if (picked.Keywords.Contains(LinkKeywords.Link))
+            var power = Owner.Creature.GetPower<ScarletSwordPower>();
+            if (power is { Amount: > 0 })
             {
-                await DamageCmd.Attack(6)
-                    .FromCard(this, cardPlay)
-                    .Targeting(cardPlay.Target)
-                    .WithHitFx("vfx/vfx_attack_slash")
-                    .Execute(ctx);
+                await power.Damage(ctx, this);
             }
         }
     }
