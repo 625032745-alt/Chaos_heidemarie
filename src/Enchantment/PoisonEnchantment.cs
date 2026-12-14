@@ -1,6 +1,7 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -19,6 +20,15 @@ public class PoisonEnchantment : ModEnchantmentTemplate
 
     public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
     {
-        await PowerCmd.Apply<PoisonPower>(choiceContext, cardPlay.Target, 5m, Card.Owner.Creature, Card);
+        foreach (var enemy in cardPlay.Card.CombatState.HittableEnemies)
+        {
+            await PowerCmd.Apply<PoisonPower>(choiceContext, enemy, 5m, Card.Owner.Creature, Card);
+        }
+    }
+
+    public override bool CanEnchant(CardModel card)
+    {
+        return card.TargetType is TargetType.AnyEnemy
+            or TargetType.AllEnemies;
     }
 }

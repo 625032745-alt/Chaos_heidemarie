@@ -12,7 +12,6 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Enchantments.Mocks;
 using STS2RitsuLib.Scaffolding.Content;
 
 namespace ChaosHeidemarie.RestSite;
@@ -88,7 +87,7 @@ public class MeditationRestSiteOption : ModRestSiteOptionTemplate
         var newCard = r.cardAdded;
         var myAsm = typeof(DrawEnchantment).Assembly;
         var pool = ModelDb.DebugEnchantments
-            .Where(e => !e.IsMock && e.GetType().Assembly == myAsm)
+            .Where(e => !e.IsMock && e.GetType().Assembly == myAsm && e.CanEnchant(newCard))
             .OrderBy(e => e.Id.Entry)
             .ToList();
         if (pool.Count > 0)
