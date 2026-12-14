@@ -20,15 +20,11 @@ public class PoisonEnchantment : ModEnchantmentTemplate
 
     public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
     {
-        foreach (var enemy in cardPlay.Card.CombatState.HittableEnemies)
-        {
-            await PowerCmd.Apply<PoisonPower>(choiceContext, enemy, 5m, Card.Owner.Creature, Card);
-        }
+        await PowerCmd.Apply<PoisonPower>(choiceContext, cardPlay.Target, 5m, Card.Owner.Creature, Card);
     }
 
     public override bool CanEnchant(CardModel card)
     {
-        return card.TargetType is TargetType.AnyEnemy
-            or TargetType.AllEnemies;
+        return card.TargetType is TargetType.AnyEnemy;
     }
 }
