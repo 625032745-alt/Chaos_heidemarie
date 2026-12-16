@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://vc0rip4kaglo"]
+[gd_scene load_steps=31 format=3 uid="uid://vneyq3f6o4uh"]
 
 [ext_resource type="Script" uid="uid://bd46jtcut2h66" path="res://src/Core/Nodes/Vfx/Utilities/NParticlesContainer.cs" id="1_56oq5"]
 [ext_resource type="PackedScene" uid="uid://0vk581j1pecs" path="res://scenes/vfx/common/vfx_common_ring_polar_a.tscn" id="2_7r84h"]
