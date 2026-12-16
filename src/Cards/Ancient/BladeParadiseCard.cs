@@ -23,7 +23,7 @@ public class BladeParadiseCard : ModCardTemplate
         new(PortraitPath: $"res://ArtWorks/images/cards/{GetType().Name}.png");
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(30, ValueProp.Move), new CardsVar(20), new ExtraDamageVar(5)];
+        [new DamageVar(30, ValueProp.Move), new("BladeParadise", 20), new ExtraDamageVar(5)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
     private int _discardedCount;
@@ -31,6 +31,12 @@ public class BladeParadiseCard : ModCardTemplate
 
     public BladeParadiseCard() : base(3, CardType.Attack, CardRarity.Ancient, TargetType.AnyEnemy)
     {
+    }
+
+    public override Task BeforeCombatStart()
+    {
+        _discardedCount = 0;
+        return Task.CompletedTask;
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -46,7 +52,8 @@ public class BladeParadiseCard : ModCardTemplate
 
     public override Task AfterCardDiscarded(PlayerChoiceContext choiceContext, CardModel card)
     {
-        var baseValue = DynamicVars.Cards.BaseValue;
+        if (card.Owner != Owner) return Task.CompletedTask;
+        var baseValue = DynamicVars["BladeParadise"].BaseValue;
         if (_discardedCount < baseValue)
         {
             _discardedCount++;
@@ -66,7 +73,7 @@ public class BladeParadiseCard : ModCardTemplate
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(10);
-        DynamicVars.Cards.UpgradeValueBy(10);
+        DynamicVars["BladeParadise"].UpgradeValueBy(10);
         DynamicVars.ExtraDamage.UpgradeValueBy(5);
     }
 

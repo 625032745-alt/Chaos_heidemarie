@@ -34,6 +34,6 @@ public class EffulgentCompressionCard : ModCardTemplate
         if (Owner.Creature.GetPower<EffulgentCompressionPower>() != null)
             return;
         await PowerCmd.Apply<EffulgentCompressionPower>(choiceContext, Owner.Creature,
-            3m, Owner.Creature, this);
+            2m, Owner.Creature, this);
     }
 }

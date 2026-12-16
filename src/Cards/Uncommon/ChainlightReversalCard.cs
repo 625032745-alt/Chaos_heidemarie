@@ -20,7 +20,8 @@ public class ChainlightReversalCard : ModCardTemplate
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new CardsVar(4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(8, ValueProp.Move), new("ChainlightReversal", 4)];
 
     private static readonly LocString SelectFromDrawToHand =
         new("card_selection", "CHAOS_HEIDEMARIE_SELECT_FROM_DRAW_TO_HAND");
@@ -42,7 +43,7 @@ public class ChainlightReversalCard : ModCardTemplate
             await CardPileCmd.ShuffleIfNecessary(choiceContext, Owner);
         }
 
-        var topCards = drawPile.Cards.Take(DynamicVars.Cards.IntValue).ToList();
+        var topCards = drawPile.Cards.Take(DynamicVars["ChainlightReversal"].IntValue).ToList();
         if (topCards.Count == 0)
             return;
         var count = 1;
@@ -61,6 +62,6 @@ public class ChainlightReversalCard : ModCardTemplate
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars["ChainlightReversal"].UpgradeValueBy(1);
     }
 }

@@ -31,7 +31,7 @@ public class AfterglowPursuitCard : ModCardTemplate
             if (!ctx.HasSourceCreature || !ctx.HasCombatState) return baseValue;
             var discardThisTurnCount = CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>().Count(e =>
                 e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
-            return extraDamage * discardThisTurnCount;
+            return baseValue + extraDamage * discardThisTurnCount;
         }, 6m)
     ];
 

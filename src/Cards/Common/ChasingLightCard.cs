@@ -23,7 +23,8 @@ public class ChasingLightCard : ModCardTemplate
         {
             var baseValue = ctx.BaseValue;
             if (!ctx.HasTarget) return baseValue;
-            return (decimal)((ctx.Target.MaxHp - ctx.Target.CurrentHp) * 0.3D);
+            var missingHp = ctx.Target.MaxHp - ctx.Target.CurrentHp;
+            return baseValue + (decimal)(missingHp * 0.3);
         }, 7m)
     ];
 

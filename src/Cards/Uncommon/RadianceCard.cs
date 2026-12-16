@@ -24,7 +24,7 @@ public class RadianceCard : ModCardTemplate
         {
             var baseValue = ctx.BaseValue;
             if (!ctx.HasSourceCreature) return baseValue;
-            return ctx.SourceCreature.Block * 2;
+            return Math.Max(baseValue, ctx.SourceCreature.Block * 2m);
         }, 1m)
     ];
 

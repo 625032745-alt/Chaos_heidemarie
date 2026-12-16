@@ -42,8 +42,8 @@ public class ChainRepriseCard : ModCardTemplate
             foreach (var card in selected)
             {
                 card.AddKeyword(LinkKeywords.Link);
+                await power.ConsumeAsync(choiceContext, 1, Owner.Creature, this);
             }
-            await power.ConsumeAsync(choiceContext, 2, Owner.Creature, this);
         }
     }
 
