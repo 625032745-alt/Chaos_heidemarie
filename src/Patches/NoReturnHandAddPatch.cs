@@ -1,5 +1,5 @@
 ﻿using ChaosHeidemarie.Content;
-using HarmonyLib;
+using ChaosHeidemarie.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
@@ -10,7 +10,7 @@ namespace ChaosHeidemarie.Patches;
 internal sealed class NoReturnHandAddPatch : IPatchMethod
 {
     public static string PatchId => "chaos_heidemarie_no_return_hand_add";
-    public static string Description => "Block NoReturnThisTurn cards from entering hand";
+    public static string Description => "Block Rest cards from entering hand this turn";
     public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() =>
     [
@@ -40,7 +40,9 @@ internal sealed class NoReturnHandAddPatch : IPatchMethod
         var blocked = new HashSet<CardModel>();
         foreach (var card in source)
         {
-            if (card.Pile?.Type == PileType.Discard && NoReturnThisTurn.IsBlocked(card))
+            if (card.Pile?.Type == PileType.Discard
+                && card.Keywords.Contains(RestKeyword.REST)
+                && NoReturnThisTurn.IsBlocked(card))
                 blocked.Add(card);
         }
 
@@ -50,7 +52,6 @@ internal sealed class NoReturnHandAddPatch : IPatchMethod
         return false;
     }
 
-    // 被拦的牌直接给出 success=false 的结果，其余牌照常走原方法，结果按原顺序合并。
     private static async Task<IReadOnlyList<CardPileAddResult>> AddWithBlocked(
         List<CardModel> source,
         HashSet<CardModel> blocked,
@@ -68,7 +69,6 @@ internal sealed class NoReturnHandAddPatch : IPatchMethod
         }
         else
         {
-            // 重新进入本补丁时列表里没有可拦的牌，会直接放行到原方法。
             added = await CardPileCmd.Add(allowed, newPile, position, clonedBy, skipVisuals, isChangingOwners);
         }
 

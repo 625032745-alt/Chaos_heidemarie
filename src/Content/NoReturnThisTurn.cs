@@ -8,9 +8,10 @@ public class NoReturnThisTurn
     private static int _currentTurn;
 
     private static CardModel Key(CardModel card) => card.DeckVersion ?? card;
-    private static int TurnOf(CardModel card) => card.Owner?.PlayerCombatState?.TurnNumber ?? 0;
 
-    // 卡牌 OnPlay 里调用：打出的牌本回合封锁
+    private static int TurnOf(CardModel card) => card.Owner.PlayerCombatState?.TurnNumber ?? 0;
+
+    // 由 RestSingleton.AfterCardPlayed 调用：打出带 REST 关键词的牌就戳本回合
     public static void Block(CardModel card)
     {
         var turn = TurnOf(card);
