@@ -3,7 +3,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Patches;
+namespace ChaosHeidemarie.Patches.BattleReady;
 
 internal sealed class HeidemarieBattleReadyHandFocusPatch : IPatchMethod
 {

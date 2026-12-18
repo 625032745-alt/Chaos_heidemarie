@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Patches;
+namespace ChaosHeidemarie.Patches.BattleReady;
 
 internal sealed class HeidemarieBattleReadyAfterDeathPatch : IPatchMethod
 {
@@ -15,7 +15,7 @@ internal sealed class HeidemarieBattleReadyAfterDeathPatch : IPatchMethod
 
     public static ModPatchTarget[] GetTargets() =>
     [
-        new(typeof(Hook), nameof(Hook.AfterDeath)),
+        PatchTarget.AsyncMethod(typeof(Hook), nameof(Hook.AfterDeath)),
     ];
 
     public static void Postfix(

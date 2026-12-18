@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Patches;
+namespace ChaosHeidemarie.Patches.BattleReady;
 
 internal sealed class HeidemarieBattleReadyAfterCombatVictoryPatch : IPatchMethod
 {
@@ -17,7 +17,7 @@ internal sealed class HeidemarieBattleReadyAfterCombatVictoryPatch : IPatchMetho
 
     public static ModPatchTarget[] GetTargets() =>
     [
-        new(typeof(Hook), nameof(Hook.AfterCombatVictory)),
+        PatchTarget.AsyncMethod(typeof(Hook), nameof(Hook.AfterCombatVictory)),
     ];
 
     public static void Postfix(IRunState runState, object? combatState, CombatRoom room)

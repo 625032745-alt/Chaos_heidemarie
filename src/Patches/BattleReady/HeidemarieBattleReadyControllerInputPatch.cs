@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Patches;
+namespace ChaosHeidemarie.Patches.BattleReady;
 
 internal sealed class HeidemarieBattleReadyControllerInputPatch : IPatchMethod
 {

@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Patches;
+namespace ChaosHeidemarie.Patches.BattleReady;
 
 internal sealed class HeidemarieBattleReadyBeforeCombatStartPatch : IPatchMethod
 {
@@ -16,7 +16,7 @@ internal sealed class HeidemarieBattleReadyBeforeCombatStartPatch : IPatchMethod
 
     public static ModPatchTarget[] GetTargets() =>
     [
-        new(typeof(Hook), nameof(Hook.BeforeCombatStart)),
+        PatchTarget.AsyncMethod(typeof(Hook), nameof(Hook.BeforeCombatStart)),
     ];
 
     public static void Postfix(IRunState runState, object? combatState)

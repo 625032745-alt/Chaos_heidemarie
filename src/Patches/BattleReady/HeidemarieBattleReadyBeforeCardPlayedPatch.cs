@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Patches;
+namespace ChaosHeidemarie.Patches.BattleReady;
 
 internal sealed class HeidemarieBattleReadyBeforeCardPlayedPatch : IPatchMethod
 {
@@ -16,7 +16,7 @@ internal sealed class HeidemarieBattleReadyBeforeCardPlayedPatch : IPatchMethod
 
     public static ModPatchTarget[] GetTargets() =>
     [
-        new(typeof(Hook), nameof(Hook.BeforeCardPlayed)),
+        PatchTarget.AsyncMethod(typeof(Hook), nameof(Hook.BeforeCardPlayed)),
     ];
 
     public static void Prefix(object combatState, CardPlay cardPlay)
