@@ -17,6 +17,6 @@ internal sealed class HeidemarieFmodSilenceSinglePatch : IPatchMethod
         new(typeof(NAudioManager), nameof(NAudioManager.PlayOneShot), [typeof(string), typeof(float)])
     ];
 
-    public static string PatchId { get; }
+    public static string PatchId => "heidemarie_fmod_silence_single";
 }
 

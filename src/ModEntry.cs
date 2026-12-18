@@ -19,7 +19,6 @@ namespace ChaosHeidemarie;
 public static class ModEntry
 {
     public static Logger Logger { get; private set; } = null!;
-    private static Harmony? _harmony;
 
     public static void Initialize()
     {
@@ -35,6 +34,19 @@ public static class ModEntry
         patcher.RegisterPatch<Patches.HeidemarieFmodSilenceParameterizedPatch>();
         patcher.RegisterPatch<Patches.HeidemarieCharacterSelectAnimationLoopPatch>();
         patcher.RegisterPatch<Patches.HeidemarieFmodSilenceSinglePatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyBeforeCombatStartPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyAfterCombatVictoryPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyAfterDeathPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyAfterCurrentHpChangedPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyMouseCardPlayStartPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyHandFocusPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyHandUnfocusPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyHandMousePressedPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyHandHoverEffectsPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyBeforeCardPlayedPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyCancelPlayCardPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyControllerPlayStartPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieBattleReadyControllerInputPatch>();
         patcher.RegisterPatch<Patches.NoReturnHandAddPatch>();
 
         RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableMod);
