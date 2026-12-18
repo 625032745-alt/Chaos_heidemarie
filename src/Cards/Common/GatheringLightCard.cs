@@ -1,5 +1,6 @@
 ﻿using ChaosHeidemarie.Cards.Base;
 using ChaosHeidemarie.Content;
+using ChaosHeidemarie.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -31,7 +32,8 @@ public class GatheringLightCard : ModCardTemplate
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         var selected =
-            await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Discard, SelectFromDiscardToHand, 1);
+            await CardSelectionHelper.SelectFromPile(choiceContext, Owner, PileType.Discard, SelectFromDiscardToHand, 1,
+                c => !c.Keywords.Contains(RestKeyword.REST));
         foreach (var card in selected)
         {
             await CardPileCmd.Add(card, PileType.Hand);
