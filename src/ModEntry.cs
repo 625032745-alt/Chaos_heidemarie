@@ -30,10 +30,12 @@ public static class ModEntry
 
         var patcher = RitsuLibFramework.CreatePatcher(ModInfo.Id, "main");
         patcher.RegisterPatch<Patches.LocManagerSetLanguagePatch>();
-        patcher.RegisterPatch<Patches.HeidemarieCharacterSelectAnimationLoopPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieCharacterSelectDiagnosticsPatch>();
         patcher.RegisterPatch<Patches.HeidemarieCombatInitialIdleBootstrapPatch>();
-        _harmony ??= new Harmony($"{ModInfo.Id}.runtime");
-        _harmony.PatchAll(assembly);
+        patcher.RegisterPatch<Patches.HeidemarieFmodSilenceParameterizedPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieCharacterSelectAnimationLoopPatch>();
+        patcher.RegisterPatch<Patches.HeidemarieFmodSilenceSinglePatch>();
+        patcher.RegisterPatch<Patches.NoReturnHandAddPatch>();
 
         RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableMod);
 

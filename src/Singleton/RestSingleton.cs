@@ -23,30 +23,4 @@ public class RestSingleton : HookedSingletonModel
             return;
         await CardCmd.AutoPlay(choiceContext, card, null);
     }
-
-    public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel clonedBy)
-    {
-        if (!card.Keywords.Contains(RestKeyword.REST))
-            return;
-        
-        if (oldPileType != PileType.Discard)
-            return;
-
-        var currentPile = card.Pile?.Type;
-        
-        if (currentPile != PileType.Hand)
-            return;
-        
-        if (!DiscardedThisTurn(card))
-            return;
-        await CardPileCmd.Add(card, PileType.Discard);
-    }
-    
-    private bool DiscardedThisTurn(CardModel card)
-    {
-        var state = card.CombatState ?? card.Owner.Creature.CombatState;
-        return CombatManager.Instance.History.Entries
-            .OfType<CardDiscardedEntry>()
-            .Any(e => e.Card == card && e.HappenedThisTurn(state));
-    }
 }

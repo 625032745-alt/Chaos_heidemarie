@@ -1,15 +1,22 @@
+using ChaosHeidemarie.Helper;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using STS2RitsuLib.Patching.Models;
 
 namespace ChaosHeidemarie.Patches;
 
-[HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter))]
-internal static class HeidemarieCharacterSelectDiagnosticsPatch
+internal sealed class HeidemarieCharacterSelectDiagnosticsPatch : IPatchMethod
 {
-    [HarmonyFinalizer]
-    private static Exception? Finalizer(
+    public static ModPatchTarget[] GetTargets() =>
+    [
+        new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter))
+    ];
+
+    public static string PatchId => "heidemarie_character_select_diagnostics";
+
+    static Exception? Finalizer(
         Exception? __exception,
         NCharacterSelectButton charSelectButton)
     {
@@ -63,7 +70,8 @@ internal static class HeidemarieCharacterSelectDiagnosticsPatch
         }
         catch (Exception logEx)
         {
-            ModEntry.Logger.Error($"[CharacterSelect] Diagnostics finalizer failed: {logEx.GetType().Name}: {logEx.Message}");
+            ModEntry.Logger.Error(
+                $"[CharacterSelect] Diagnostics finalizer failed: {logEx.GetType().Name}: {logEx.Message}");
         }
 
         return __exception;

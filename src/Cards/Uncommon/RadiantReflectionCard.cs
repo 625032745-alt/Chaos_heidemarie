@@ -27,14 +27,11 @@ public class RadiantReflectionCard : ModCardTemplate
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var baseValue = DynamicVars["RadiantReflection"].BaseValue;
-        var power = Owner.Creature.GetPower<InherentMemoryPower>();
-        if (power != null && power.Amount >= 2)
-        {
-            baseValue += power.Amount / 2;
-        }
+        var amount = Owner.Creature.GetPowerAmount<InherentMemoryPower>();
 
-        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature,
-            baseValue, Owner.Creature, this);
+        var strength = baseValue * (1m + Math.Floor(amount / 2m));
+
+        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, strength, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
