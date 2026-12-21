@@ -19,8 +19,8 @@ public class ThreadLightCard : ModCardTemplate
         new DamageVar(8, ValueProp.Move),
         ModCardVars.ComputedDamage("ThreadLight", static ctx =>
         {
-            if (!ctx.HasPlayer) return 0;
-            return PileType.Hand.GetPile(ctx.Player).Cards
+            if (!ctx.HasPlayer || ctx.Player.PlayerCombatState is not { } pcs) return 0;
+            return pcs.Hand.Cards
                 .Count(c => c != ctx.Card && c.Keywords.Contains(LinkKeywords.Link));
         })
     ];

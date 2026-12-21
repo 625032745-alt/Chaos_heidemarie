@@ -41,7 +41,7 @@ public class ScarletBarrierCard : ModCardTemplate
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var blockBaseValue = DynamicVars.Block.BaseValue;
-        var amount = DynamicVars.EvaluateValueOrDefault("Block");
+        var amount = DynamicVars.EvaluateValueOrDefault("BlockAmount");
         await CreatureCmd.GainBlock(Owner.Creature, blockBaseValue + amount, ValueProp.Move, cardPlay);
     }
 

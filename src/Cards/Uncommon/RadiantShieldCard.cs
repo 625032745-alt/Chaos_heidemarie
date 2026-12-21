@@ -18,13 +18,13 @@ public class RadiantShieldCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        ModCardVars.ComputedBlock("Block", static ctx =>
+        new BlockVar(8, ValueProp.Move),
+        ModCardVars.ComputedBlock("BlockAmount", static ctx =>
         {
-            var baseValue = ctx.BaseValue;
-            if (!ctx.HasSourceCreature) return baseValue;
+            if (!ctx.HasSourceCreature) return 0;
             var powerAmount = ctx.SourceCreature.GetPowerAmount<InherentMemoryPower>();
-            return baseValue + powerAmount * 2;
-        }, 8m)
+            return powerAmount * 2;
+        })
     ];
 
     public override CardAssetProfile AssetProfile =>
@@ -36,11 +36,13 @@ public class RadiantShieldCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.EvaluateValueOrDefault("Block"), ValueProp.Move, cardPlay);
+        var blockBaseValue = DynamicVars.Block.BaseValue;
+        var amount = DynamicVars.EvaluateValueOrDefault("BlockAmount");
+        await CreatureCmd.GainBlock(Owner.Creature, blockBaseValue + amount, ValueProp.Move, cardPlay);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Block"].UpgradeValueBy(3);
+        DynamicVars.Block.UpgradeValueBy(3);
     }
 }

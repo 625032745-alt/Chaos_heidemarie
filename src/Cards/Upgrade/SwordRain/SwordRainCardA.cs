@@ -23,8 +23,10 @@ public class SwordRainCardA : ModCardTemplate
         new DamageVar(13, ValueProp.Move),
         ModCardVars.Computed("Repeat", static ctx =>
         {
-            if (!ctx.HasPlayer) return ctx.BaseValue;
-            return PileType.Hand.GetPile(ctx.Player).Cards.Count(c => c != ctx.Card && c is EffulgentBladeCard);
+            var baseValue = ctx.BaseValue;
+            if (!ctx.HasPlayer || ctx.Player.PlayerCombatState is not { } pcs) return baseValue;
+            var count = pcs.Hand.Cards.Count(c => c != ctx.Card && c is EffulgentBladeCard);
+            return baseValue + count;
         }, 1m)
     ];
 
