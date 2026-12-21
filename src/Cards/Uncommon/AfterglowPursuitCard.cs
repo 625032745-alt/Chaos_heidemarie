@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Cards.DynamicVars;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
@@ -23,16 +24,14 @@ public class AfterglowPursuitCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        ModCardVars.Int("ExtraDamage", 6m),
-        ModCardVars.ComputedDamage("Damage", static ctx =>
+        new DamageVar(6, ValueProp.Move),
+        ModCardVars.ComputedDamage("DamageAmount", static ctx =>
         {
-            var extraDamage = ctx.GetCardBaseValueOrDefault("ExtraDamage");
-            var baseValue = ctx.BaseValue;
-            if (!ctx.HasSourceCreature || !ctx.HasCombatState) return baseValue;
+            if (!ctx.HasSourceCreature || !ctx.HasCombatState) return 0m;
             var discardThisTurnCount = CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>().Count(e =>
                 e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
-            return baseValue + extraDamage * discardThisTurnCount;
-        }, 6m)
+            return discardThisTurnCount;
+        })
     ];
 
     public AfterglowPursuitCard() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -41,7 +40,9 @@ public class AfterglowPursuitCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars.EvaluateValueOrDefault("Damage"))
+        var damageBaseValue = DynamicVars.Damage.BaseValue;
+        var amount = DynamicVars.EvaluateValueOrDefault("DamageAmount");
+        await DamageCmd.Attack(damageBaseValue + amount)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
@@ -50,6 +51,6 @@ public class AfterglowPursuitCard : ModCardTemplate
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Damage"].UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }
