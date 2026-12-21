@@ -11,7 +11,6 @@ internal sealed class NoReturnHandAddPatch : IPatchMethod
 {
     public static string PatchId => "chaos_heidemarie_no_return_hand_add";
     public static string Description => "Block Rest cards from entering hand this turn";
-    public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() =>
     [
         new(typeof(CardPileCmd), nameof(CardPileCmd.Add),
