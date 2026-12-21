@@ -24,8 +24,7 @@ public class ReturningBladeCard : ModCardTemplate
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(10, ValueProp.Move)];
 
-    private static readonly LocString SelectFromHand =
-        new("card_selection", "CHAOS_HEIDEMARIE_SELECT_FROM_DISCARD_TO_HAND");
+    private static readonly LocString SelectFromHand = new("card_selection", "CHAOS_HEIDEMARIE_SELECT_FROM_DISCARD_TO_HAND");
 
     public ReturningBladeCard() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
@@ -44,15 +43,14 @@ public class ReturningBladeCard : ModCardTemplate
     private async Task SelectFromHandPile(PlayerChoiceContext ctx, Player player)
     {
         var selected = await CardSelectionHelper.SelectFromPile(
-            ctx, player, PileType.Discard, SelectFromHand, 1,
-            card => card.Keywords.Contains(LinkKeywords.Link) && !card.Keywords.Contains(RestKeyword.REST));
+            ctx, player, PileType.Discard, SelectFromHand, 1,card => card.Keywords.Contains(LinkKeywords.Link));
         var card = selected.FirstOrDefault();
         if (card != null)
         {
             await CardPileCmd.Add(card, PileType.Hand);
         }
     }
-
+    
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
