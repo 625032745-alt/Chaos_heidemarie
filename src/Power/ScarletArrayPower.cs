@@ -49,7 +49,7 @@ public class ScarletArrayPower : ModPowerTemplate
 
             // 永久降低力量
             case 4:
-                await PowerCmd.Apply<StrengthPower>(choiceContext, target, -1m, Owner, null);
+                await PowerCmd.Apply<StrengthPower>(choiceContext, target, -Amount, Owner, null);
                 break;
         }
     }

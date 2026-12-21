@@ -2,11 +2,10 @@
 using ChaosHeidemarie.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using STS2RitsuLib.Cards.DynamicVars;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
 
@@ -16,7 +15,16 @@ namespace ChaosHeidemarie.Cards.Uncommon;
 public class ThreadLightCard : ModCardTemplate
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(8, ValueProp.Move), new("ThreadLight", 2)];
+    [
+        new DamageVar(8, ValueProp.Move),
+        ModCardVars.ComputedDamage("ThreadLight", static ctx =>
+        {
+            if (!ctx.HasPlayer) return 0;
+            return PileType.Hand.GetPile(ctx.Player).Cards
+                .Count(c => c != ctx.Card && c.Keywords.Contains(LinkKeywords.Link));
+        })
+    ];
+
     public override CardVisualStyle CustomVisualStyle => CardVisualStyle.Ancient;
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
@@ -32,36 +40,17 @@ public class ThreadLightCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        var damageBaseValue = DynamicVars.Damage.BaseValue;
+        var amount = DynamicVars.EvaluateValueOrDefault("ThreadLight");
+        await DamageCmd.Attack(damageBaseValue + amount)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }
 
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource,
-        CardPlay? cardPlay)
-    {
-        if (dealer != Owner.Creature || !props.IsPoweredAttack())
-        {
-            return 0m;
-        }
-        if (cardSource != this)
-            return 0M;
-
-        var combatState = cardSource.Owner.PlayerCombatState;
-        if (combatState == null)
-            return 0M;
-
-        var linkCount = combatState.Hand.Cards
-            .Count(c => c != cardSource && c.Keywords.Contains(LinkKeywords.Link));
-        return linkCount * DynamicVars["ThreadLight"].BaseValue;
-    }
-
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2);
-        DynamicVars["ThreadLight"].UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

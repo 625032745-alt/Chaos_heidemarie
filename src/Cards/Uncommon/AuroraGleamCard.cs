@@ -23,15 +23,15 @@ public class AuroraGleamCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(2, ValueProp.Move), ModCardVars.Computed("Repeat",
-            static ctx =>
-            {
-                var baseValue = ctx.BaseValue;
-                if (!ctx.HasSourceCreature || !ctx.HasCombatState) return baseValue;
-                var amount = CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>().Count(e =>
-                    e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
-                return baseValue + amount;
-            }, 1m)
+        new DamageVar(3, ValueProp.Move),
+        ModCardVars.Computed("Repeat", static ctx =>
+        {
+            var baseValue = ctx.BaseValue;
+            if (!ctx.HasSourceCreature || !ctx.HasCombatState) return baseValue;
+            var amount = CombatManager.Instance.History.Entries.OfType<CardDiscardedEntry>().Count(e =>
+                e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
+            return baseValue + amount;
+        }, 1m)
     ];
 
 
@@ -44,13 +44,13 @@ public class AuroraGleamCard : ModCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitCount((int)DynamicVars.EvaluateValueOrDefault("Repeat", 1m, cardPlay.Target))
+            .WithHitCount((int)DynamicVars.EvaluateValueOrDefault("Repeat"))
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

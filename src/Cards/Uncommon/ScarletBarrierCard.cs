@@ -24,16 +24,14 @@ public class ScarletBarrierCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        ModCardVars.ComputedBlock("Block",
-            static ctx =>
-            {
-                var baseValue = ctx.BaseValue;
-                if (!ctx.HasSourceCreature || !ctx.HasCombatState) return baseValue;
-                return baseValue + baseValue * CombatManager.Instance.History.Entries
-                    .OfType<CardDiscardedEntry>()
-                    .Count(e => e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
-            },
-            baseValue: 6m)
+        new BlockVar(6, ValueProp.Move),
+        ModCardVars.ComputedBlock("BlockAmount", static ctx =>
+        {
+            if (!ctx.HasSourceCreature || !ctx.HasCombatState) return 0m;
+            return CombatManager.Instance.History.Entries
+                .OfType<CardDiscardedEntry>()
+                .Count(e => e.HappenedThisTurn(ctx.CombatState) && e.Actor == ctx.SourceCreature);
+        })
     ];
 
     public ScarletBarrierCard() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
@@ -42,12 +40,13 @@ public class ScarletBarrierCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.EvaluateValueOrDefault("Block", 6m),
-            ValueProp.Move, cardPlay);
+        var blockBaseValue = DynamicVars.Block.BaseValue;
+        var amount = DynamicVars.EvaluateValueOrDefault("Block");
+        await CreatureCmd.GainBlock(Owner.Creature, blockBaseValue + amount, ValueProp.Move, cardPlay);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Block"].UpgradeValueBy(3);
+        DynamicVars.Block.UpgradeValueBy(3);
     }
 }

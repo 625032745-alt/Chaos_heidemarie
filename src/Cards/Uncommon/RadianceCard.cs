@@ -34,7 +34,7 @@ public class RadianceCard : ModCardTemplate
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars.EvaluateValueOrDefault("Damage", 1m, cardPlay.Target))
+        await DamageCmd.Attack(DynamicVars.EvaluateValueOrDefault("Damage"))
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")

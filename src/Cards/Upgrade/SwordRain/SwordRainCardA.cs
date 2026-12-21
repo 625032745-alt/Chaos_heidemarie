@@ -20,14 +20,12 @@ public class SwordRainCardA : ModCardTemplate
     public override int MaxUpgradeLevel => 0;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(13, ValueProp.Move), ModCardVars.Computed("Repeat",
-            static ctx =>
-            {
-                if (!ctx.HasPlayer || ctx.Player.PlayerCombatState is not { } pcs)
-                    return ctx.BaseValue;
-                var count = pcs.Hand.Cards.Count(c => c != ctx.Card && c is EffulgentBladeCard);
-                return ctx.BaseValue + count;
-            }, 1m)
+        new DamageVar(13, ValueProp.Move),
+        ModCardVars.Computed("Repeat", static ctx =>
+        {
+            if (!ctx.HasPlayer) return ctx.BaseValue;
+            return PileType.Hand.GetPile(ctx.Player).Cards.Count(c => c != ctx.Card && c is EffulgentBladeCard);
+        }, 1m)
     ];
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
@@ -46,7 +44,7 @@ public class SwordRainCardA : ModCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitCount((int)DynamicVars.EvaluateValueOrDefault("Repeat", 1m, cardPlay.Target))
+            .WithHitCount((int)DynamicVars.EvaluateValueOrDefault("Repeat"))
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }

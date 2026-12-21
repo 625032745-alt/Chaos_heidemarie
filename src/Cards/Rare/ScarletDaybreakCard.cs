@@ -1,7 +1,5 @@
 ﻿using ChaosHeidemarie.Content;
 using ChaosHeidemarie.Power;
-using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -23,14 +21,14 @@ public class ScarletDaybreakCard : ModCardTemplate
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(12, ValueProp.Unpowered), ModCardVars.Computed("Repeat",
-            static ctx =>
-            {
-                var baseValue = ctx.BaseValue;
-                if (!ctx.HasSourceCreature) return baseValue;
-                var amount = ctx.SourceCreature.GetPowerAmount<ScarletSwordPower>();
-                return baseValue + amount;
-            }, 1m)
+        new DamageVar(8, ValueProp.Move),
+        ModCardVars.Computed("Repeat", static ctx =>
+        {
+            var baseValue = ctx.BaseValue;
+            if (!ctx.HasSourceCreature) return baseValue;
+            var amount = ctx.SourceCreature.GetPowerAmount<ScarletSwordPower>();
+            return baseValue + amount;
+        }, 1m)
     ];
 
     public ScarletDaybreakCard() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
@@ -42,13 +40,13 @@ public class ScarletDaybreakCard : ModCardTemplate
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
-            .WithHitCount((int)DynamicVars.EvaluateValueOrDefault("Repeat", 1m, cardPlay.Target))
+            .WithHitCount((int)DynamicVars.EvaluateValueOrDefault("Repeat"))
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

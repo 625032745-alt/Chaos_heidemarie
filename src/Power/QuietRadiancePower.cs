@@ -29,8 +29,7 @@ public class QuietRadiancePower : ModPowerTemplate
     {
         if (player != Owner.Player) return;
         Flash();
-        var picked = await CardSelectionHelper.SelectFromPile(choiceContext, player, PileType.Hand, SelectPrompt,
-            Amount, c => c.Type == CardType.Skill);
+        var picked = await CardSelectionHelper.SelectFromPile(choiceContext, player, PileType.Hand, SelectPrompt, Amount);
         foreach (var card in picked)
             CardCmd.ApplySingleTurnRetain(card);
     }
