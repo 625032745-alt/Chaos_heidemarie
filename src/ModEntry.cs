@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 using ChaosHeidemarie.Keywords;
+using ChaosHeidemarie.Patches;
 using ChaosHeidemarie.Patches.BattleReady;
 using ChaosHeidemarie.Patches.Voice;
 using Godot;
@@ -29,12 +30,12 @@ public static class ModEntry
         ModTypeDiscoveryHub.RegisterModAssembly(ModInfo.Id, assembly);
 
         var patcher = RitsuLibFramework.CreatePatcher(ModInfo.Id, "main");
-        patcher.RegisterPatch<Patches.LocManagerSetLanguagePatch>();
-        patcher.RegisterPatch<Patches.HeidemarieCharacterSelectDiagnosticsPatch>();
-        patcher.RegisterPatch<Patches.HeidemarieCombatInitialIdleBootstrapPatch>();
-        patcher.RegisterPatch<Patches.HeidemarieFmodSilenceParameterizedPatch>();
-        patcher.RegisterPatch<Patches.HeidemarieCharacterSelectAnimationLoopPatch>();
-        patcher.RegisterPatch<Patches.HeidemarieFmodSilenceSinglePatch>();
+        patcher.RegisterPatch<LocManagerSetLanguagePatch>();
+        patcher.RegisterPatch<HeidemarieCharacterSelectDiagnosticsPatch>();
+        patcher.RegisterPatch<HeidemarieCombatInitialIdleBootstrapPatch>();
+        patcher.RegisterPatch<HeidemarieFmodSilenceParameterizedPatch>();
+        patcher.RegisterPatch<HeidemarieCharacterSelectAnimationLoopPatch>();
+        patcher.RegisterPatch<HeidemarieFmodSilenceSinglePatch>();
         patcher.RegisterPatch<HeidemarieBattleReadyBeforeCombatStartPatch>();
         patcher.RegisterPatch<HeidemarieBattleReadyAfterCombatVictoryPatch>();
         patcher.RegisterPatch<HeidemarieBattleReadyAfterDeathPatch>();
@@ -55,7 +56,9 @@ public static class ModEntry
         patcher.RegisterPatch<HeidemarieRoomVoicePatch>();
         patcher.RegisterPatch<HeidemarieDamageVoicePatch>();
         patcher.RegisterPatch<HeidemarieDeathVoicePatch>();
-        patcher.RegisterPatch<Patches.NoReturnHandAddPatch>();
+        patcher.RegisterPatch<ChaosModSharedSettingsUiOpenPatch>();
+        patcher.RegisterPatch<ChaosModSharedSettingsUiPatch>();
+        patcher.RegisterPatch<NoReturnHandAddPatch>();
 
         RitsuLibFramework.ApplyRequiredPatcher(patcher, DisableMod);
 

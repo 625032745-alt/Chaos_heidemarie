@@ -1,7 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.Reflection;
 using ChaosHeidemarie.BattleReady;
+using ChaosHeidemarie.Settings;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.addons.mega_text;
@@ -10,11 +9,11 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.Settings;
+using STS2RitsuLib.Patching.Models;
 
-namespace ChaosHeidemarie.Settings;
+namespace ChaosHeidemarie.Patches;
 
-[HarmonyPatch(typeof(NSettingsScreen), nameof(NSettingsScreen._Ready))]
-internal static class ChaosModSharedSettingsUiPatch
+internal sealed class ChaosModSharedSettingsUiPatch : IPatchMethod
 {
     private const string ClipperPath = "ScrollContainer/Mask/Clipper";
     private const string SoundSettingsVBoxPath = ClipperPath + "/SoundSettings/VBoxContainer";
@@ -50,7 +49,13 @@ internal static class ChaosModSharedSettingsUiPatch
     private const string ResetLineName = "Line_ChaosModBattleReadyReset";
     private const string ControlWiredMeta = "ChaosHeidemarie_SettingsWired";
 
-    [HarmonyPostfix]
+    public static ModPatchTarget[] GetTargets() =>
+    [
+        new(typeof(NSettingsScreen), nameof(NSettingsScreen._Ready))
+    ];
+
+    public static string PatchId => "chaos_mod_shared_settings_ui";
+
     public static void Postfix(NSettingsScreen __instance)
     {
         TryInject(__instance, "_Ready");
@@ -834,15 +839,5 @@ internal static class ChaosModSharedSettingsUiPatch
             current.FocusNeighborTop = (i > 0 ? focusables[i - 1] : current).GetPath();
             current.FocusNeighborBottom = (i < focusables.Count - 1 ? focusables[i + 1] : current).GetPath();
         }
-    }
-}
-
-[HarmonyPatch(typeof(NSettingsScreen), nameof(NSettingsScreen.OnSubmenuOpened))]
-internal static class ChaosModSharedSettingsUiOpenPatch
-{
-    [HarmonyPostfix]
-    public static void Postfix(NSettingsScreen __instance)
-    {
-        ChaosModSharedSettingsUiPatch.TryInject(__instance, "OnSubmenuOpened");
     }
 }
