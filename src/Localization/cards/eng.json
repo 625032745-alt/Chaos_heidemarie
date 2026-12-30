@@ -80,7 +80,7 @@
   "CHAOS_HEIDEMARIE_CARD_RADIANCE_CARD.title": "Radiance",
   "CHAOS_HEIDEMARIE_CARD_RADIANCE_CARD.description": "Deal damage equal to twice your current [gold]Block[/gold] (minimum 1 damage).\nApply 2 [gold]Vulnerable[/gold].\nApply 2 [gold]Debilitate[/gold].\n(Currently {Damage:diff()} damage)",
   "CHAOS_HEIDEMARIE_CARD_DAWNSHATTER_CARD.title": "Dawnshatter",
-  "CHAOS_HEIDEMARIE_CARD_DAWNSHATTER_CARD.description": "Each turn, add 1 random Rare Attack card from your character to your hand. It is [gold]Upgraded[/gold] and gains [gold]Ethereal[/gold]. It costs 0 this turn.",
+  "CHAOS_HEIDEMARIE_CARD_DAWNSHATTER_CARD.description": "Each turn, choose 1 of 3 random Attack cards to add to your [gold]hand[/gold]. That card can be played for free this turn.",
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.title": "Dawnglow",
   "CHAOS_HEIDEMARIE_CARD_DAWNGLOW_CARD.description": "Deal {Damage:diff()} damage.\nDraw 2 cards.\nDiscard 2 cards.",
   "CHAOS_HEIDEMARIE_CARD_CHAIN_SLASH_CARD.title": "Chain Slash",

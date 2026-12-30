@@ -23,17 +23,16 @@ public class DawnshatterPower : ModPowerTemplate
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         if (player != Owner.Player) return;
-        var pool = Owner.Player.Character.CardPool
-            .GetUnlockedCards(Owner.Player.UnlockState, CombatState.RunState.CardMultiplayerConstraint)
-            .Where(c => c.Type == CardType.Attack && c.Rarity == CardRarity.Rare);
-        var cards = CardFactory.GetForCombat(Owner.Player, pool, 1, CombatState.RunState.Rng.CombatCardGeneration)
-            .ToList();
-        foreach (var card in cards)
+        var cards = CardFactory.GetDistinctForCombat(player,
+            from c in player.Character.CardPool.GetUnlockedCards(player.UnlockState,
+                player.RunState.CardMultiplayerConstraint)
+            where c.Type == CardType.Attack
+            select c, 3, player.RunState.Rng.CombatCardGeneration).ToList();
+        var cardModel = await CardSelectCmd.FromChooseACardScreen(choiceContext, cards, player, true);
+        if (cardModel != null)
         {
-            CardCmd.Upgrade(card);
-            card.SetToFreeThisTurn();
-            CardCmd.ApplyKeyword(card, CardKeyword.Ethereal);
+            cardModel.SetToFreeThisTurn();
+            await CardPileCmd.AddGeneratedCardToCombat(cardModel, PileType.Hand, Owner.Player);
         }
-        await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, Owner.Player);
     }
 }
